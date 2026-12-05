@@ -5,24 +5,24 @@ export interface NavItem {
 
 export const siteConfig = {
   name: "Grove Games",
-  tagline: "Worlds grow from roots.",
+  tagline: "Everyday India. Playable Worlds.",
   motto: "Indian at heart. Universal in play.",
-  headline: "Worlds Growing from the Ground.",
+  headline: "EVERYDAY INDIA. PLAYABLE WORLDS.",
   description:
-    "Grove Games is an independent Indian game studio creating immersive worlds inspired by the culture, stories, landscapes, and everyday experiences of India. Indian at heart. Universal in play.",
+    "We turn familiar moments, places and ideas around us into original, deeply playable game experiences.",
   githubOrgUrl: "https://github.com/Grove-Games-Inc",
   locale: "en_IN",
 } as const;
 
 export const primaryNavItems: readonly NavItem[] = [
-  { label: "GAMES", href: "/games" },
-  { label: "OUR WORLD", href: "/#our-world" },
-  { label: "STUDIO", href: "/about" },
-  { label: "CAREERS", href: "/careers" },
-  { label: "NEWS", href: "/news" },
+  { label: "Home", href: "/" },
+  { label: "Games", href: "/games" },
+  { label: "Our World", href: "/our-world" },
+  { label: "Studio", href: "/studio" },
+  { label: "News", href: "/news" },
 ] as const;
 
 export const contactCta: NavItem = {
-  label: "GET IN TOUCH",
+  label: "Get in Touch",
   href: "/contact",
 };
