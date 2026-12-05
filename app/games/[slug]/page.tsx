@@ -23,9 +23,21 @@ export async function generateMetadata({
   if (!game) {
     return { title: "Game Not Found" };
   }
+  const ogImage = game.ogImage ?? game.coverImage;
   return {
     title: game.title,
     description: `${game.tagline} ${game.shortDescription}`,
+    openGraph: {
+      title: `${game.title} — Grove Games`,
+      description: `${game.tagline} ${game.shortDescription}`,
+      images: [{ url: ogImage, alt: game.coverAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${game.title} — Grove Games`,
+      description: `${game.tagline} ${game.shortDescription}`,
+      images: [ogImage],
+    },
   };
 }
 

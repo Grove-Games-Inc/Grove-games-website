@@ -1,5 +1,12 @@
 export type GameStatus = "Playable Prototype" | "In Development" | "Concept";
 
+export type MediaClassification =
+  | "Official promotional artwork"
+  | "Actual gameplay screenshot"
+  | "Actual gameplay recording"
+  | "Concept artwork"
+  | "Temporary placeholder";
+
 export type GameGenre =
   | "Action"
   | "Adventure"
@@ -29,7 +36,7 @@ export interface GameTheme {
 export interface GameScreenshot {
   src: string;
   alt: string;
-  isConceptArt?: boolean;
+  classification: MediaClassification;
 }
 
 export interface GameEntry {
@@ -45,10 +52,19 @@ export interface GameEntry {
   platforms: readonly string[];
   status: GameStatus;
   theme: GameTheme;
+  /** Active cover path (falls back to concept/placeholder until /games/<slug>/cover.webp is supplied) */
   coverImage: string;
   coverAlt: string;
+  coverPosition: string;
+  coverClassification: MediaClassification;
+  /** Active hero path */
   heroImage: string;
-  isConceptArt: boolean;
+  heroPosition: string;
+  /** Optional SVG brand logo at /images/games/<slug>/logo.svg */
+  logo?: string;
+  /** Optional 1200x630 social sharing image at /images/games/<slug>/og-image.webp */
+  ogImage?: string;
+  approvalStatus: "Approved" | "Pending Production Assets";
   screenshots: readonly GameScreenshot[];
   trailer?: string;
   previewVideo?: string;
@@ -94,23 +110,26 @@ export const gamesCatalogue: readonly GameEntry[] = [
     coverImage: "/images/games/water-woman.jpg",
     coverAlt:
       "Concept artwork of Water Woman carrying a water pot through a sunlit Indian street",
+    coverPosition: "50% 42%",
+    coverClassification: "Concept artwork",
     heroImage: "/images/games/water-woman.jpg",
-    isConceptArt: true,
+    heroPosition: "50% 42%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/games/water-woman.jpg",
         alt: "Water Woman running through a sunlit Indian street with a water pot",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
       {
         src: "/images/news-gullyverse.jpg",
         alt: "Sunlit Indian settlement lane concept",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
       {
         src: "/images/scenes/home-master.webp",
         alt: "Riverside ghats and valley environment",
-        isConceptArt: true,
+        classification: "Official promotional artwork",
       },
     ],
     features: [
@@ -149,18 +168,21 @@ export const gamesCatalogue: readonly GameEntry[] = [
     coverImage: "/images/games/chairush.jpg",
     coverAlt:
       "Concept artwork of steaming chai cups on a wooden Indian roadside stall counter",
+    coverPosition: "50% 55%",
+    coverClassification: "Concept artwork",
     heroImage: "/images/games/chairush.jpg",
-    isConceptArt: true,
+    heroPosition: "50% 55%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/games/chairush.jpg",
         alt: "Steaming chai cups at twilight",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
       {
         src: "/images/news-gullyverse.jpg",
         alt: "Bustling street stall surroundings",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
     ],
     features: [
@@ -198,18 +220,21 @@ export const gamesCatalogue: readonly GameEntry[] = [
     coverImage: "/images/games/dabba.jpg",
     coverAlt:
       "Concept artwork of a multi-tier Indian tiffin dabba on a sunlit table",
+    coverPosition: "50% 45%",
+    coverClassification: "Concept artwork",
     heroImage: "/images/games/dabba.jpg",
-    isConceptArt: true,
+    heroPosition: "50% 45%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/games/dabba.jpg",
         alt: "Multi-tier tiffin dabba concept",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
       {
         src: "/images/news-gullyverse.jpg",
         alt: "Local street delivery route",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
     ],
     features: [
@@ -246,13 +271,16 @@ export const gamesCatalogue: readonly GameEntry[] = [
     coverImage: "/images/games/rangoli-rush.jpg",
     coverAlt:
       "Concept artwork of a symmetrical colourful rangoli pattern on a courtyard floor",
+    coverPosition: "50% 50%",
+    coverClassification: "Concept artwork",
     heroImage: "/images/games/rangoli-rush.jpg",
-    isConceptArt: true,
+    heroPosition: "50% 50%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/games/rangoli-rush.jpg",
         alt: "Symmetrical rangoli courtyard pattern",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
     ],
     features: [
@@ -289,18 +317,21 @@ export const gamesCatalogue: readonly GameEntry[] = [
     coverImage: "/images/games/dor.jpg",
     coverAlt:
       "Concept artwork of two characters connected by a rope leaping across a sunset ridge",
+    coverPosition: "52% 48%",
+    coverClassification: "Concept artwork",
     heroImage: "/images/games/dor.jpg",
-    isConceptArt: true,
+    heroPosition: "52% 48%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/games/dor.jpg",
         alt: "Two connected characters leaping across a ridge",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
       {
         src: "/images/games/jhula.jpg",
         alt: "Open landscape traversal concept",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
     ],
     features: [
@@ -337,18 +368,21 @@ export const gamesCatalogue: readonly GameEntry[] = [
     coverImage: "/images/games/baraat.jpg",
     coverAlt:
       "Concept artwork of an Indian wedding brass band musician under festive lights",
+    coverPosition: "48% 35%",
+    coverClassification: "Concept artwork",
     heroImage: "/images/games/baraat.jpg",
-    isConceptArt: true,
+    heroPosition: "48% 35%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/games/baraat.jpg",
         alt: "Brass band musician under festive lights",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
       {
         src: "/images/games/rangoli-rush.jpg",
         alt: "Festive evening celebration",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
     ],
     features: [
@@ -384,18 +418,21 @@ export const gamesCatalogue: readonly GameEntry[] = [
     coverImage: "/images/games/jhula.jpg",
     coverAlt:
       "Concept artwork of a girl swinging high on a rope swing over a golden valley",
+    coverPosition: "50% 38%",
+    coverClassification: "Concept artwork",
     heroImage: "/images/games/jhula.jpg",
-    isConceptArt: true,
+    heroPosition: "50% 38%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/games/jhula.jpg",
         alt: "Swinging high over a sunlit valley",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
       {
         src: "/images/games/dor.jpg",
         alt: "Open sky momentum concept",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
     ],
     features: [
@@ -431,18 +468,21 @@ export const gamesCatalogue: readonly GameEntry[] = [
     coverImage: "/images/games/jugaad.jpg",
     coverAlt:
       "Concept artwork of a wooden workshop table with brass wrenches and mechanical gears",
+    coverPosition: "50% 52%",
+    coverClassification: "Concept artwork",
     heroImage: "/images/games/jugaad.jpg",
-    isConceptArt: true,
+    heroPosition: "50% 52%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/games/jugaad.jpg",
         alt: "Workshop table with tools and gears",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
       {
         src: "/images/world-diorama.jpg",
         alt: "Mechanical workshop inside the Grove neighbourhood",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
     ],
     features: [
@@ -478,19 +518,22 @@ export const gamesCatalogue: readonly GameEntry[] = [
     },
     coverImage: "/images/world-diorama.jpg",
     coverAlt:
-      "Concept diorama artwork representing the sweet-shop stall environment",
+      "Temporary placeholder diorama artwork representing the sweet-shop stall",
+    coverPosition: "55% 45%",
+    coverClassification: "Temporary placeholder",
     heroImage: "/images/world-diorama.jpg",
-    isConceptArt: true,
+    heroPosition: "55% 45%",
+    approvalStatus: "Pending Production Assets",
     screenshots: [
       {
         src: "/images/world-diorama.jpg",
-        alt: "Traditional stall diorama concept",
-        isConceptArt: true,
+        alt: "Traditional stall diorama placeholder",
+        classification: "Temporary placeholder",
       },
       {
         src: "/images/games/chairush.jpg",
         alt: "Warm evening street shop lighting",
-        isConceptArt: true,
+        classification: "Concept artwork",
       },
     ],
     features: [
@@ -527,6 +570,19 @@ export function getRelatedGames(game: GameEntry): readonly GameEntry[] {
   return game.relatedGames
     .map((slug) => getGameBySlug(slug))
     .filter((entry): entry is GameEntry => Boolean(entry));
+}
+
+/** Expected production asset paths per game slug */
+export function getExpectedGameAssetPaths(slug: string) {
+  return {
+    cover: `/images/games/${slug}/cover.webp`,
+    hero: `/images/games/${slug}/hero.webp`,
+    logo: `/images/games/${slug}/logo.svg`,
+    ogImage: `/images/games/${slug}/og-image.webp`,
+    screenshotsDir: `/images/games/${slug}/screenshots/`,
+    trailer: `/videos/games/${slug}/trailer.mp4`,
+    preview: `/videos/games/${slug}/preview.webm`,
+  } as const;
 }
 
 export interface WorldRegionInfo {

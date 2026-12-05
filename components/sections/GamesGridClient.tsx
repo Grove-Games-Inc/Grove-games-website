@@ -32,12 +32,13 @@ function GameCard({
         src={game.coverImage}
         alt={game.coverAlt}
         fill
+        style={{ objectPosition: game.coverPosition }}
         sizes={
           prominent
             ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
         }
-        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
       />
       <div
         aria-hidden="true"

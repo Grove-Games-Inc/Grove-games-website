@@ -50,8 +50,9 @@ export function GamesShowcase() {
                 src={game.coverImage}
                 alt={game.coverAlt}
                 fill
+                style={{ objectPosition: game.coverPosition }}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"

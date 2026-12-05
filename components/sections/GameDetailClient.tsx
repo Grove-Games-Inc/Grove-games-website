@@ -33,7 +33,13 @@ export function GameDetailClient({
   const shots =
     game.screenshots.length > 0
       ? game.screenshots
-      : [{ src: game.heroImage, alt: game.coverAlt, isConceptArt: game.isConceptArt }];
+      : [
+          {
+            src: game.heroImage,
+            alt: game.coverAlt,
+            classification: game.coverClassification,
+          },
+        ];
 
   const activeShot = shots[activeIndex] ?? shots[0];
 
@@ -103,9 +109,22 @@ export function GameDetailClient({
             </span>
           </div>
 
-          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-[#F5E6CF] sm:text-5xl lg:leading-[1.05]">
-            {game.title}
-          </h1>
+          {game.logo ? (
+            <div className="mt-4">
+              <Image
+                src={game.logo}
+                alt={game.title}
+                width={260}
+                height={90}
+                className="h-auto max-h-20 w-auto object-contain"
+              />
+              <h1 className="sr-only">{game.title}</h1>
+            </div>
+          ) : (
+            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-[#F5E6CF] sm:text-5xl lg:leading-[1.05]">
+              {game.title}
+            </h1>
+          )}
 
           <p
             style={{ color: game.theme.primary }}
@@ -186,16 +205,15 @@ export function GameDetailClient({
               alt={activeShot.alt}
               fill
               priority
+              style={{ objectPosition: game.heroPosition }}
               sizes="(max-width: 1024px) 100vw, 65vw"
-              className="object-cover object-center"
+              className="object-cover"
             />
 
-            {/* Explicit Concept Artwork Identification */}
-            {activeShot.isConceptArt && (
-              <span className="absolute top-3 left-3 rounded-md border border-white/20 bg-[#041419]/85 px-2.5 py-1 text-[11px] font-medium text-[#C6CECA]">
-                Concept Artwork
-              </span>
-            )}
+            {/* Explicit Media Authenticity Classification */}
+            <span className="absolute top-3 left-3 rounded-md border border-white/20 bg-[#041419]/85 px-2.5 py-1 text-[11px] font-medium text-[#C6CECA]">
+              {activeShot.classification}
+            </span>
 
             {/* Fullscreen Expand Button */}
             <button
@@ -369,8 +387,9 @@ export function GameDetailClient({
                   src={rel.coverImage}
                   alt={rel.coverAlt}
                   fill
+                  style={{ objectPosition: rel.coverPosition }}
                   sizes="(max-width: 640px) 100vw, 33vw"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
@@ -405,8 +424,8 @@ export function GameDetailClient({
           >
             <div className="mb-3 flex items-center justify-between text-xs text-[#C6CECA]">
               <span>
-                {game.title} &mdash; {activeIndex + 1} / {shots.length}
-                {activeShot.isConceptArt ? " (Concept Artwork)" : ""}
+                {game.title} &mdash; {activeIndex + 1} / {shots.length} (
+                {activeShot.classification})
               </span>
               <button
                 type="button"
