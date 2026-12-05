@@ -22,13 +22,18 @@ export function Header() {
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [mobileOpen]);
 
   const isNavActive = (href: string) => {
@@ -73,6 +78,9 @@ export function Header() {
               <Link
                 key={item.label}
                 href={item.href}
+                aria-current={
+                  active && !item.href.startsWith("/#") ? "page" : undefined
+                }
                 className={`relative whitespace-nowrap py-2 text-[11px] font-medium tracking-[0.2em] uppercase transition-colors duration-200 ${
                   active
                     ? "text-ivory-white"
@@ -128,6 +136,9 @@ export function Header() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
+                    aria-current={
+                      active && !item.href.startsWith("/#") ? "page" : undefined
+                    }
                     onClick={() => setMobileOpen(false)}
                     className={`block border-b border-white/5 py-3.5 text-xs font-medium tracking-[0.2em] uppercase transition-colors ${
                       active
