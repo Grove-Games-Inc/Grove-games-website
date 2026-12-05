@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { contactCta, primaryNavItems, siteConfig } from "@/lib/site";
 
 export function Footer() {
@@ -19,13 +20,13 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-sage">
-              {siteConfig.tagline} An independent Indian game development studio.
+              {siteConfig.tagline} {siteConfig.motto}
             </p>
           </div>
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap gap-x-8 gap-y-3"
+            className="flex flex-wrap items-center gap-x-8 gap-y-3"
           >
             {primaryNavItems.map((item) => (
               <Link
@@ -36,6 +37,15 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <a
+              href={siteConfig.githubOrgUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[11px] font-medium tracking-[0.18em] uppercase text-ivory-white/70 transition-colors hover:text-antique-gold"
+            >
+              GITHUB
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
             <Link
               href={contactCta.href}
               className="text-[11px] font-medium tracking-[0.18em] uppercase text-antique-gold/90 transition-colors hover:text-antique-gold"
