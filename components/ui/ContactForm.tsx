@@ -15,11 +15,20 @@ export function ContactForm() {
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState<string>(inquiryTopics[0]);
   const [message, setMessage] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setError("Please fill in your name, email address, and message.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    setError(null);
     setSubmitted(true);
   };
 
@@ -66,7 +75,16 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate={false}>
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+      {error && (
+        <div
+          id="contact-error"
+          role="alert"
+          className="border border-sindoor-red/70 bg-sindoor-red/15 px-4 py-3 text-sm text-heritage-ivory"
+        >
+          {error}
+        </div>
+      )}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label
