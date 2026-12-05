@@ -118,6 +118,11 @@ body {
   color: var(--color-antique-gold);
 }
 
+section[id],
+div[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 /* Subtle atmospheric animations */
 @keyframes fade-in-up {
   from {
@@ -142,12 +147,26 @@ body {
   }
 }
 
+@keyframes root-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .animate-fade-in-up {
   animation: fade-in-up var(--duration-slow) var(--ease-cinematic) both;
 }
 
 .animate-scroll-nudge {
   animation: scroll-nudge 2.6s ease-in-out infinite;
+}
+
+.animate-root-breathe {
+  animation: root-breathe 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
