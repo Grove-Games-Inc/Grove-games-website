@@ -2,7 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { worldDistricts, type WorldDistrict } from "@/data/worldDistricts";
+import {
+  ourWorldSceneLayers,
+  worldDistricts,
+  type WorldDistrict,
+} from "@/data/worldDistricts";
 
 interface WorldViewportProps {
   selectedDistrict: WorldDistrict | null;
@@ -12,9 +16,10 @@ interface WorldViewportProps {
 }
 
 /**
- * Full-viewport miniature neighbourhood stage.
- * Uses clean architectural hit-regions (no permanent floating circular dots or
- * visible technical controls) and subtle damped camera framing.
+ * 2.5D Our World viewport:
+ * Renders all 6 separated environmental layers with depth-based pointer
+ * parallax when supplied, or falls back cleanly to the single clean master
+ * diorama without duplicating images or adding fake stickers.
  */
 export function WorldViewport({
   selectedDistrict,
@@ -23,11 +28,16 @@ export function WorldViewport({
   onHoverDistrict,
 }: WorldViewportProps) {
   const cameraRef = useRef<HTMLDivElement>(null);
+  const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const separatedLayers = ourWorldSceneLayers.layers.filter((l) =>
+    Boolean(l.src),
+  );
+  const hasSeparatedLayers = separatedLayers.length > 0;
 
   const zoom = selectedDistrict ? selectedDistrict.cameraZoom : 1;
   const origin = selectedDistrict ? selectedDistrict.cameraOrigin : "50% 50%";
 
-  // Subtle damped pointer parallax on desktop when viewing the full world
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -49,9 +59,19 @@ export function WorldViewport({
       }
       curX += (targetX - curX) * 0.08;
       curY += (targetY - curY) * 0.08;
-      if (cameraRef.current) {
+
+      if (hasSeparatedLayers) {
+        separatedLayers.forEach((layer, idx) => {
+          const el = layerRefs.current[idx];
+          if (!el) return;
+          const tx = curX * (layer.maxParallaxPx / 16);
+          const ty = curY * (layer.maxParallaxPx / 16);
+          el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+        });
+      } else if (cameraRef.current) {
         cameraRef.current.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(${zoom.toFixed(3)})`;
       }
+
       rafId = window.requestAnimationFrame(tick);
     };
 
@@ -83,10 +103,10 @@ export function WorldViewport({
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [zoom, selectedDistrict]);
+  }, [zoom, selectedDistrict, hasSeparatedLayers, separatedLayers]);
 
   return (
-    <div className="relative mx-auto aspect-[16/10] w-full max-w-[1220px] overflow-hidden [mask-image:radial-gradient(ellipse_80%_78%_at_50%_50%,black_56%,transparent_98%)]">
+    <div className="relative mx-auto aspect-[16/10] w-full max-w-[1260px] overflow-hidden [mask-image:radial-gradient(ellipse_82%_80%_at_50%_50%,black_58%,transparent_98%)]">
       <div
         ref={cameraRef}
         style={{
@@ -95,17 +115,41 @@ export function WorldViewport({
         }}
         className="relative h-full w-full transition-transform duration-700 ease-out will-change-transform"
       >
-        <Image
-          src="/images/world-diorama.jpg"
-          alt="Miniature Indian banyan tree neighbourhood containing The Streets, River Ghats, The Courtyard, Festival Lane, The Playground, The Workshop, and The Sweet Shop"
-          fill
-          priority
-          sizes="(max-width: 1280px) 100vw, 1220px"
-          className="object-cover object-center select-none"
-          draggable={false}
-        />
+        {hasSeparatedLayers ? (
+          separatedLayers.map((layer, idx) =>
+            layer.src ? (
+              <div
+                key={layer.id}
+                ref={(el) => {
+                  layerRefs.current[idx] = el;
+                }}
+                className="absolute inset-0 will-change-transform"
+              >
+                <Image
+                  src={layer.src}
+                  alt={layer.alt}
+                  fill
+                  priority={idx === 0}
+                  sizes="(max-width: 1280px) 100vw, 1260px"
+                  className="object-cover object-center select-none"
+                  draggable={false}
+                />
+              </div>
+            ) : null,
+          )
+        ) : (
+          <Image
+            src={ourWorldSceneLayers.masterFallback}
+            alt="Miniature Indian banyan tree neighbourhood containing The Streets, River Ghats, The Courtyard, Festival Lane, The Playground, The Workshop, and The Sweet Shop"
+            fill
+            priority
+            sizes="(max-width: 1280px) 100vw, 1260px"
+            className="object-cover object-center select-none"
+            draggable={false}
+          />
+        )}
 
-        {/* Invisible architectural hit regions — labels appear ONLY on hover/focus/select */}
+        {/* Architectural hit regions — labels appear on hover, focus, or selection */}
         {worldDistricts.map((district) => {
           const isSelected = selectedDistrict?.id === district.id;
           const isHovered = hoveredId === district.id;
@@ -124,12 +168,12 @@ export function WorldViewport({
               className="group absolute h-14 w-16 -translate-x-1/2 -translate-y-1/2 rounded-lg focus:outline-none sm:h-16 sm:w-20"
             >
               <span
-                className={`pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#061B22]/92 px-2.5 py-1 text-[11px] font-semibold transition-opacity duration-200 ${
+                className={`pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-opacity duration-200 ${
                   isSelected
-                    ? "text-[#FFB547] opacity-100"
+                    ? "border-[#C8B287] bg-[#F4E5C6] text-[#122429] opacity-100"
                     : isHovered
-                      ? "text-[#F5E6CF] opacity-100"
-                      : "text-[#F5E6CF] opacity-0 group-focus-visible:opacity-100"
+                      ? "border-[#C8B287]/80 bg-[#F4E5C6]/95 text-[#122429] opacity-100"
+                      : "border-[#C8B287] bg-[#F4E5C6] text-[#122429] opacity-0 group-focus-visible:opacity-100"
                 }`}
               >
                 {district.name}
