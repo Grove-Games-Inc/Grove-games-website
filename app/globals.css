@@ -770,3 +770,64 @@ div[id] {
     transform: none !important;
   }
 }
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(28px, 0, 0);
+  }
+}
+
+@keyframes flag-sway {
+  0%,
+  100% {
+    transform: skewX(0deg) rotate(0deg);
+  }
+  50% {
+    transform: skewX(-4deg) rotate(1.5deg);
+  }
+}
+
+@keyframes train-pass {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  100% {
+    transform: translate3d(112%, 0, 0);
+  }
+}
+
+@keyframes water-shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 28s ease-in-out infinite;
+}
+
+.animate-flag-sway {
+  animation: flag-sway 4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-train-pass {
+  animation: train-pass 26s linear infinite;
+}
+
+.animate-water-shimmer {
+  animation: water-shimmer 5s ease-in-out infinite;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { Code2, Gamepad2, Hammer, Users } from "lucide-react";
+import { LayeredScene } from "@/components/scenes/LayeredScene";
+import { sceneManifest } from "@/data/scenes";
 
 const studioPillars = [
   {
@@ -35,20 +37,14 @@ export function StudioSection({ asPageHeading = false }: { asPageHeading?: boole
     >
       {/* Right-half seamless studio artwork background on desktop */}
       <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] lg:block">
-        <Image
-          src="/images/studio-workspace.jpg"
-          alt="Grove Games independent studio workspace in India at twilight"
-          fill
-          sizes="62vw"
-          className="object-cover object-center saturate-[1.08]"
+        <LayeredScene scene={sceneManifest.studio} />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#061B22] via-[#061B22]/55 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#06181F] via-[#06181F]/55 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#06181F] via-transparent to-[#06181F]/70"
+          className="absolute inset-0 bg-gradient-to-t from-[#061B22] via-transparent to-[#061B22]/70"
         />
       </div>
 
