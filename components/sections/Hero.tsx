@@ -67,7 +67,7 @@ export function Hero() {
         {/* Warm golden root underglow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[20%] bottom-[6%] h-[32%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(228,190,112,0.22)_0%,rgba(201,138,58,0.08)_50%,transparent_75%)] blur-2xl"
+          className="pointer-events-none absolute inset-x-[20%] bottom-[6%] h-[32%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(228,190,112,0.22)_0%,rgba(201,138,58,0.08)_50%,transparent_75%)] blur-2xl animate-root-breathe"
         />
 
         <div className="relative aspect-video w-full max-h-[44svh] min-h-[200px] overflow-hidden sm:max-h-[47svh] lg:h-full lg:max-h-[450px]">
@@ -76,6 +76,8 @@ export function Hero() {
             alt="Floating miniature Indian world resting on ancient banyan roots with a windmill workshop, cricket pitch, courtyard house, chai stall, and kites"
             fill
             priority
+            fetchPriority="high"
+            quality={90}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1120px"
             className="object-contain object-center select-none"
           />
