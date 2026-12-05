@@ -6,9 +6,11 @@ export interface NavItem {
 export const siteConfig = {
   name: "Grove Games",
   tagline: "Worlds grow from roots.",
+  motto: "Indian at heart. Universal in play.",
   headline: "Worlds Growing from the Ground.",
   description:
-    "Grove Games is an independent Indian game studio crafting inventive, playful, and deeply human games rooted in everyday life and boundless imagination.",
+    "Grove Games is an independent Indian game studio creating immersive worlds inspired by the culture, stories, landscapes, and everyday experiences of India. Indian at heart. Universal in play.",
+  githubOrgUrl: "https://github.com/Grove-Games-Inc",
   locale: "en_IN",
 } as const;
 
