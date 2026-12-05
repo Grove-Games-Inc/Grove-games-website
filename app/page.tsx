@@ -2,6 +2,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { StudioIntro } from "@/components/sections/StudioIntro";
+import { GamesShowcase } from "@/components/sections/GamesShowcase";
 
 export default function HomePage() {
   return (
@@ -10,6 +11,7 @@ export default function HomePage() {
       <main id="main-content">
         <Hero />
         <StudioIntro />
+        <GamesShowcase />
       </main>
       <Footer />
     </div>
