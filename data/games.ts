@@ -1,6 +1,13 @@
-export type GameStatus = "Playable Prototype" | "In Development" | "Coming Soon";
+export type GameStatus = "Playable Prototype" | "In Development" | "Concept";
 
-export type GameCategory = "Action" | "Adventure" | "Casual" | "Multiplayer";
+export type GameGenre =
+  | "Action"
+  | "Adventure"
+  | "Arcade"
+  | "Casual"
+  | "Simulation"
+  | "Multiplayer"
+  | "Physics";
 
 export type WorldRegion =
   | "Streets"
@@ -10,439 +17,516 @@ export type WorldRegion =
   | "Workshop"
   | "Kitchen";
 
-export type HeritageAccent =
-  | "forestGreen"
-  | "sindoorRed"
-  | "marigold"
-  | "heritageIvory"
-  | "indigo";
-
-export interface GameEntry {
-  slug: string;
-  title: string;
-  subtitle: string;
-  shortTag: string;
-  genre: string;
-  categories: readonly GameCategory[];
-  region: WorldRegion;
-  platform: string;
-  platforms: readonly string[];
-  summary: string;
-  description: string;
-  status: GameStatus;
-  accent: HeritageAccent;
-  themes: readonly string[];
-  featured?: boolean;
-  playUrl?: string;
-  artwork: string;
-  artworkAlt: string;
-  screenshots: readonly { src: string; alt: string }[];
+export interface GameTheme {
+  /** Primary game-specific accent hex */
+  primary: string;
+  /** Secondary highlight hex */
+  accent: string;
+  /** Subtle tinted surface hex */
+  surface: string;
 }
 
-export const gameCategories: readonly ("All" | GameCategory)[] = [
-  "All",
+export interface GameScreenshot {
+  src: string;
+  alt: string;
+  isConceptArt?: boolean;
+}
+
+export interface GameEntry {
+  id: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  shortTag: string;
+  shortDescription: string;
+  fullDescription: string;
+  genres: readonly GameGenre[];
+  region: WorldRegion;
+  platforms: readonly string[];
+  status: GameStatus;
+  theme: GameTheme;
+  coverImage: string;
+  coverAlt: string;
+  heroImage: string;
+  isConceptArt: boolean;
+  screenshots: readonly GameScreenshot[];
+  trailer?: string;
+  previewVideo?: string;
+  features: readonly string[];
+  mechanics: readonly string[];
+  releaseDate?: string;
+  playUrl?: string;
+  downloadUrl?: string;
+  relatedGames: readonly string[];
+  featured?: boolean;
+}
+
+export const preferredGenreOrder: readonly GameGenre[] = [
   "Action",
   "Adventure",
+  "Arcade",
   "Casual",
+  "Simulation",
   "Multiplayer",
+  "Physics",
 ] as const;
-
-export const heritageAccentStyles: Record<
-  HeritageAccent,
-  { border: string; badge: string; dot: string }
-> = {
-  forestGreen: {
-    border: "border-forest-green/60",
-    badge: "text-heritage-ivory border-forest-green/80 bg-forest-green/25",
-    dot: "bg-forest-green",
-  },
-  sindoorRed: {
-    border: "border-sindoor-red/55",
-    badge: "text-heritage-ivory border-sindoor-red/75 bg-sindoor-red/20",
-    dot: "bg-sindoor-red",
-  },
-  marigold: {
-    border: "border-marigold/55",
-    badge: "text-heritage-ivory border-marigold/70 bg-marigold/15",
-    dot: "bg-marigold",
-  },
-  heritageIvory: {
-    border: "border-heritage-ivory/35",
-    badge: "text-heritage-ivory border-heritage-ivory/45 bg-heritage-ivory/10",
-    dot: "bg-heritage-ivory",
-  },
-  indigo: {
-    border: "border-indigo/80",
-    badge: "text-heritage-ivory border-indigo bg-indigo/40",
-    dot: "bg-indigo",
-  },
-};
 
 export const gamesCatalogue: readonly GameEntry[] = [
   {
+    id: "water-woman",
     slug: "water-woman",
     title: "Water Woman",
-    subtitle: "Balance in Motion",
-    shortTag: "Endless • Mobile",
-    genre: "Endless",
-    categories: ["Action", "Casual"],
+    tagline: "Every drop counts.",
+    shortTag: "Arcade • Web Prototype",
+    shortDescription:
+      "A movement-based arcade game where players carry a water pot, collect water and navigate challenging environments. Master balance, sliding, dodging and timing while protecting your water supply.",
+    fullDescription:
+      "Play as a young woman balancing a clay water pot overhead while sliding and gliding through vibrant Indian settlements. Every lean, dodge, and turn affects the water you carry—keep your rhythm steady, gather water along the route, and protect every drop.",
+    genres: ["Action", "Arcade", "Casual"],
     region: "Ghats",
-    platform: "Android • Windows • Web",
-    platforms: ["Android", "Windows", "Coming Soon"],
-    summary:
-      "A fast-paced movement game set in everyday India. Carry a water pot, dodge obstacles, keep the balance and go as far as you can in vibrant Indian locations.",
-    description:
-      "Play as a young woman balancing a gleaming brass water pot overhead while sliding and gliding through bustling streets, riverside ghats, and sunlit courtyards. Time your leans, gather droplets along the way, and keep your rhythm.",
+    platforms: ["Web (Playable Prototype)"],
     status: "Playable Prototype",
-    accent: "marigold",
-    themes: ["Balance Physics", "Vibrant Streets", "Playable on Web"],
-    featured: true,
-    playUrl: "https://waterwoman.vercel.app",
-    artwork: "/images/games/water-woman.jpg",
-    artworkAlt:
-      "Young Indian woman in a marigold saree balancing a brass water pot down a sunlit alley",
+    theme: {
+      primary: "#2C8C99",
+      accent: "#C86D51",
+      surface: "#0A242B",
+    },
+    coverImage: "/images/games/water-woman.jpg",
+    coverAlt:
+      "Concept artwork of Water Woman carrying a water pot through a sunlit Indian street",
+    heroImage: "/images/games/water-woman.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/games/water-woman.jpg",
-        alt: "Running through a sunlit narrow Indian street with a brass pot",
-      },
-      {
-        src: "/images/hero-landscape.jpg",
-        alt: "Golden hour river ghats and hillside town",
+        alt: "Water Woman running through a sunlit Indian street with a water pot",
+        isConceptArt: true,
       },
       {
         src: "/images/news-gullyverse.jpg",
-        alt: "Colourful painted gully alleyway",
+        alt: "Sunlit Indian settlement lane concept",
+        isConceptArt: true,
       },
       {
-        src: "/images/our-world-map.jpg",
-        alt: "Connected Ghats region in the Grove World",
+        src: "/images/scenes/home-master.webp",
+        alt: "Riverside ghats and valley environment",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Overhead pot-balance movement and momentum",
+      "Dynamic dodging and sliding through Indian streetscapes",
+      "Playable browser prototype available now",
+    ],
+    mechanics: [
+      "Balance Control — Counteract tilt while weaving past obstacles.",
+      "Water Collection — Gather water along the path without spilling.",
+      "Flow & Timing — Chain clean dodges to maintain speed.",
+    ],
+    playUrl: "https://waterwoman.vercel.app",
+    relatedGames: ["jhula", "chairush", "dabba"],
+    featured: true,
   },
   {
-    slug: "chai-rush",
+    id: "chairush",
+    slug: "chairush",
     title: "ChaiRush",
-    subtitle: "Roadside Kulhad Arcade",
-    shortTag: "Arcade • Mobile",
-    genre: "Arcade",
-    categories: ["Action", "Casual"],
+    tagline: "Good chai. Absolute chaos.",
+    shortTag: "Arcade • Time Management",
+    shortDescription:
+      "A fast-paced arcade experience inspired by preparing and serving chai. Master timing, accuracy and increasingly challenging customer orders.",
+    fullDescription:
+      "Step behind a bustling Indian roadside chai stall. Simmer tea, balance milk and spices, pour steaming glass cups with precision, and keep pace with a lively street crowd.",
+    genres: ["Action", "Arcade", "Casual"],
     region: "Streets",
-    platform: "Android • iOS",
-    platforms: ["Android", "iOS", "In Development"],
-    summary:
-      "Step behind a bustling Indian roadside chai stall. Brew, pour, and serve steaming kulhads to an impatient street crowd in a crisp, high-energy arcade rush.",
-    description:
-      "Master the art of the perfect cutting chai under pressure. Balance spice ratios, keep the kettle simmering, and serve commuters, college students, and evening regulars before the rush overwhelms your stall.",
+    platforms: ["In Development"],
     status: "In Development",
-    accent: "marigold",
-    themes: ["Chai Stall", "Arcade Rush", "Everyday India"],
-    featured: true,
-    artwork: "/images/games/chairush.jpg",
-    artworkAlt:
-      "Two steaming terracotta kulhad chai cups on a wooden roadside stall counter",
+    theme: {
+      primary: "#D98A32",
+      accent: "#B86B43",
+      surface: "#1E140E",
+    },
+    coverImage: "/images/games/chairush.jpg",
+    coverAlt:
+      "Concept artwork of steaming chai cups on a wooden Indian roadside stall counter",
+    heroImage: "/images/games/chairush.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/games/chairush.jpg",
-        alt: "Steaming kulhad chai cups at twilight",
+        alt: "Steaming chai cups at twilight",
+        isConceptArt: true,
       },
       {
         src: "/images/news-gullyverse.jpg",
-        alt: "Bustling Indian street corner",
-      },
-      {
-        src: "/images/world-diorama.jpg",
-        alt: "Tea stall inside the Grove diorama",
-      },
-      {
-        src: "/images/hero-landscape.jpg",
-        alt: "Evening lights along the valley",
+        alt: "Bustling street stall surroundings",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Satisfying pouring and brewing interactions",
+      "Escalating street-crowd orders and rush waves",
+      "Warm amber tea-stall atmosphere",
+    ],
+    mechanics: [
+      "Brew Timing — Watch the kettle boil without burning the batch.",
+      "Order Accuracy — Match custom spice and sweetness requests.",
+      "Pour Precision — Fill cups cleanly under pressure.",
+    ],
+    relatedGames: ["dabba", "jalebi-wala", "water-woman"],
+    featured: true,
   },
   {
+    id: "dabba",
     slug: "dabba",
     title: "Dabba",
-    subtitle: "Deliver the Chaos",
-    shortTag: "Puzzle • Mobile",
-    genre: "Puzzle",
-    categories: ["Casual", "Adventure"],
+    tagline: "Lunch has never been this complicated.",
+    shortTag: "Arcade • Logistics",
+    shortDescription:
+      "An experience inspired by the organisation, movement and delivery of Indian lunchboxes, built around timing, coordination and precision.",
+    fullDescription:
+      "Inspired by India's iconic tiffin-delivery networks, Dabba challenges you to sort stainless steel lunchboxes, coordinate local street routes, and deliver every meal hot and intact.",
+    genres: ["Adventure", "Arcade", "Casual"],
     region: "Streets",
-    platform: "Android • iOS",
-    platforms: ["Android", "iOS", "In Development"],
-    summary:
-      "Inspired by the precision and hustle of India's iconic tiffin-delivery networks — route, stack, and deliver steaming lunchboxes through escalating city chaos.",
-    description:
-      "Pack multi-tier brass dabbas in the right order, plan colour-coded rail and cycle routes, and navigate crowded intersections so every home-cooked meal arrives hot and on time.",
+    platforms: ["In Development"],
     status: "In Development",
-    accent: "forestGreen",
-    themes: ["Tiffin Logistics", "Spatial Puzzle", "City Hustle"],
-    featured: true,
-    artwork: "/images/games/dabba.jpg",
-    artworkAlt:
-      "Gleaming three-tier brass Indian tiffin dabba on a sunlit kitchen table",
+    theme: {
+      primary: "#7D8B8E",
+      accent: "#4E7A5B",
+      surface: "#121E1D",
+    },
+    coverImage: "/images/games/dabba.jpg",
+    coverAlt:
+      "Concept artwork of a multi-tier Indian tiffin dabba on a sunlit table",
+    heroImage: "/images/games/dabba.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/games/dabba.jpg",
-        alt: "Three-tier brass tiffin dabba in morning sunbeams",
+        alt: "Multi-tier tiffin dabba concept",
+        isConceptArt: true,
       },
       {
         src: "/images/news-gullyverse.jpg",
-        alt: "Gully delivery route",
-      },
-      {
-        src: "/images/games/chairush.jpg",
-        alt: "Morning street breakfast rush",
-      },
-      {
-        src: "/images/our-world-map.jpg",
-        alt: "Streets region on the world map",
+        alt: "Local street delivery route",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Tactile stainless-steel tiffin sorting and stacking",
+      "Route coordination through lively Indian streets",
+      "Precision timing under escalating lunch-hour pressure",
+    ],
+    mechanics: [
+      "Stack & Sort — Group lunchboxes by destination and colour code.",
+      "Route Coordination — Keep handoffs moving without bottlenecks.",
+    ],
+    relatedGames: ["chairush", "jugaad", "jalebi-wala"],
+    featured: true,
   },
   {
+    id: "rangoli-rush",
     slug: "rangoli-rush",
     title: "Rangoli Rush",
-    subtitle: "Every Move Is Art",
-    shortTag: "Casual • Mobile",
-    genre: "Casual",
-    categories: ["Casual"],
+    tagline: "Turn chaos into colour.",
+    shortTag: "Creative Arcade • Casual",
+    shortDescription:
+      "A visually satisfying creative game centred on constructing beautiful rangoli patterns. The resulting artwork should feel coherent, intricate and intentionally designed.",
+    fullDescription:
+      "Transform scattered coloured powders into symmetrical, glowing rangoli compositions across traditional Indian courtyards through rhythmic, intentional pattern-making.",
+    genres: ["Arcade", "Casual"],
     region: "Festivals",
-    platform: "Android • iOS",
-    platforms: ["Android", "iOS", "In Development"],
-    summary:
-      "A vibrant pattern-and-colour game inspired by traditional Indian rangoli — where every strategic move composes glowing geometry across the courtyard.",
-    description:
-      "Connect dots, swirl marigold and turquoise powders, and light earthen diyas in rhythmic puzzle boards inspired by festive Indian courtyards.",
+    platforms: ["In Development"],
     status: "In Development",
-    accent: "sindoorRed",
-    themes: ["Rangoli Art", "Pattern Puzzle", "Festive Glow"],
-    featured: true,
-    artwork: "/images/games/rangoli-rush.jpg",
-    artworkAlt:
-      "Vibrant glowing lotus rangoli surrounded by earthen diyas on a stone courtyard",
+    theme: {
+      primary: "#E3A52E",
+      accent: "#C84B6B",
+      surface: "#191722",
+    },
+    coverImage: "/images/games/rangoli-rush.jpg",
+    coverAlt:
+      "Concept artwork of a symmetrical colourful rangoli pattern on a courtyard floor",
+    heroImage: "/images/games/rangoli-rush.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/games/rangoli-rush.jpg",
-        alt: "Glowing lotus rangoli with diyas",
-      },
-      {
-        src: "/images/world-diorama.jpg",
-        alt: "Courtyard rangoli in the Grove world",
-      },
-      {
-        src: "/images/games/baraat.jpg",
-        alt: "Festive evening celebration",
-      },
-      {
-        src: "/images/hero-landscape.jpg",
-        alt: "Warm lantern-lit dusk",
+        alt: "Symmetrical rangoli courtyard pattern",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Intricate symmetrical rangoli pattern construction",
+      "Vibrant coloured powder visual transformations",
+      "Courtyard settings lit by warm diyas",
+    ],
+    mechanics: [
+      "Symmetry & Placement — Complete geometric motifs cleanly.",
+      "Colour Flow — Combine pigments for cohesive courtyard designs.",
+    ],
+    relatedGames: ["baraat", "jalebi-wala", "dabba"],
+    featured: true,
   },
   {
+    id: "dor",
     slug: "dor",
     title: "Dor",
-    subtitle: "Better Together, Worse Together",
-    shortTag: "Multiplayer • PC",
-    genre: "Multiplayer",
-    categories: ["Multiplayer", "Adventure"],
+    tagline: "Connected by a thread.",
+    shortTag: "Physics • Cooperative",
+    shortDescription:
+      "A cooperative physics-driven experience built around rope-based movement and coordination. Players use timing, momentum and teamwork to overcome environmental challenges.",
+    fullDescription:
+      "Two partners, one shared cord. Swing across open ridges, anchor each other through tricky terrain, and turn shared momentum into expressive cooperative traversal.",
+    genres: ["Adventure", "Multiplayer", "Physics"],
     region: "Playgrounds",
-    platform: "Windows • Mac • Web",
-    platforms: ["Windows", "Mac", "In Development"],
-    summary:
-      "A tactile rope-physics adventure built around shared momentum and trust. Tethered together by a single cord, every leap, swing, and misstep ripples between partners.",
-    description:
-      "Two friends, one unbreakable thread. Swing across monsoon-drenched rooftops, anchor each other on windy ridges, and solve physics-driven traversal puzzles together.",
+    platforms: ["In Development"],
     status: "In Development",
-    accent: "heritageIvory",
-    themes: ["Rope Physics", "Co-op Play", "Shared Momentum"],
-    featured: true,
-    artwork: "/images/games/dor.jpg",
-    artworkAlt:
-      "Two friends silhouetted at golden sunset connected by a glowing kite-string rope",
+    theme: {
+      primary: "#5EA4C9",
+      accent: "#CBB68E",
+      surface: "#122129",
+    },
+    coverImage: "/images/games/dor.jpg",
+    coverAlt:
+      "Concept artwork of two characters connected by a rope leaping across a sunset ridge",
+    heroImage: "/images/games/dor.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/games/dor.jpg",
-        alt: "Two friends leaping across a sunset ridge linked by a cord",
+        alt: "Two connected characters leaping across a ridge",
+        isConceptArt: true,
       },
       {
         src: "/images/games/jhula.jpg",
-        alt: "Banyan swing vista",
-      },
-      {
-        src: "/images/hero-landscape.jpg",
-        alt: "Ridge overlooking the valley",
-      },
-      {
-        src: "/images/our-world-map.jpg",
-        alt: "Playgrounds region on the world map",
+        alt: "Open landscape traversal concept",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Rope-physics cooperative movement",
+      "Shared momentum and anchor mechanics",
+      "Expressive environmental platforming",
+    ],
+    mechanics: [
+      "Tethered Momentum — Swing and launch using rope tension.",
+      "Cooperative Timing — Coordinate leaps and anchors together.",
+    ],
+    relatedGames: ["jhula", "jugaad", "water-woman"],
+    featured: true,
   },
   {
+    id: "baraat",
     slug: "baraat",
     title: "Baraat",
-    subtitle: "Shaadi Showdown",
-    shortTag: "Rhythm • Mobile",
-    genre: "Rhythm",
-    categories: ["Action", "Casual"],
+    tagline: "Keep the celebration moving.",
+    shortTag: "Rhythm • Arcade",
+    shortDescription:
+      "An energetic experience inspired by music, rhythm and the joyful chaos of an Indian wedding procession.",
+    fullDescription:
+      "Lead a vibrant brass band through lantern-lit streets! Hit rhythmic cues, coordinate dancers and musicians, and keep the celebratory energy flowing.",
+    genres: ["Action", "Arcade", "Casual"],
     region: "Festivals",
-    platform: "Android • iOS",
-    platforms: ["Android", "iOS", "In Development"],
-    summary:
-      "A festive rhythm showdown capturing the brass horns, booming dhol beats, and joyous street energy of an Indian wedding baraat.",
-    description:
-      "Lead the brass band down lantern-lit streets! Hit syncopated dhol grooves, cue trumpet fanfares, and keep the entire procession dancing in lockstep.",
+    platforms: ["In Development"],
     status: "In Development",
-    accent: "sindoorRed",
-    themes: ["Rhythm Engine", "Baraat Brass", "Festive Energy"],
-    artwork: "/images/games/baraat.jpg",
-    artworkAlt:
-      "Indian wedding brass band musician playing trumpet under festive string lights",
+    theme: {
+      primary: "#E69F24",
+      accent: "#B83228",
+      surface: "#231214",
+    },
+    coverImage: "/images/games/baraat.jpg",
+    coverAlt:
+      "Concept artwork of an Indian wedding brass band musician under festive lights",
+    heroImage: "/images/games/baraat.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/games/baraat.jpg",
-        alt: "Brass musician under festive lights",
+        alt: "Brass band musician under festive lights",
+        isConceptArt: true,
       },
       {
         src: "/images/games/rangoli-rush.jpg",
-        alt: "Festive courtyard lights",
-      },
-      {
-        src: "/images/world-diorama.jpg",
-        alt: "Wedding mandap stage in the diorama",
-      },
-      {
-        src: "/images/hero-landscape.jpg",
-        alt: "Twilight celebration sky",
+        alt: "Festive evening celebration",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Rhythm-driven wedding procession gameplay",
+      "Festive brass horns and celebratory lighting",
+      "Lively crowd movement and timing",
+    ],
+    mechanics: [
+      "Rhythm Cues — Match beat patterns to energise the procession.",
+      "Crowd Flow — Keep musicians and guests moving together.",
+    ],
+    relatedGames: ["rangoli-rush", "chairush", "jhula"],
   },
   {
+    id: "jhula",
     slug: "jhula",
     title: "Jhula",
-    subtitle: "Never Stop Swinging",
-    shortTag: "Arcade • Mobile",
-    genre: "Arcade",
-    categories: ["Action", "Casual"],
+    tagline: "Let go. Fly further.",
+    shortTag: "Endless Arcade • Physics",
+    shortDescription:
+      "An endlessly replayable momentum-based swinging game. Build speed, release at the right moment, travel through beautiful environments and maintain your flow.",
+    fullDescription:
+      "Pump your swing to build arc velocity, release at the apex, and soar across sunlit Indian valleys and ancient trees in a pure physics-driven flow state.",
+    genres: ["Action", "Adventure", "Arcade", "Physics"],
     region: "Playgrounds",
-    platform: "Android • iOS • Web",
-    platforms: ["Android", "iOS", "In Development"],
-    summary:
-      "A pendulum-physics arcade game driven by pure swing momentum and procedural heights — time each release and soar above golden-hour valleys.",
-    description:
-      "Catch the arc of ancient banyan branches, release at peak velocity, and chain effortless aerial arcs across misty hills and temple spires.",
+    platforms: ["In Development"],
     status: "In Development",
-    accent: "indigo",
-    themes: ["Pendulum Physics", "Procedural Heights", "Flow State"],
-    artwork: "/images/games/jhula.jpg",
-    artworkAlt:
-      "Young girl swinging high on a wooden rope swing from a banyan branch over a golden valley",
+    theme: {
+      primary: "#6AB0D4",
+      accent: "#659B5E",
+      surface: "#0F2224",
+    },
+    coverImage: "/images/games/jhula.jpg",
+    coverAlt:
+      "Concept artwork of a girl swinging high on a rope swing over a golden valley",
+    heroImage: "/images/games/jhula.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/games/jhula.jpg",
-        alt: "Swinging high over a golden-hour Indian valley",
+        alt: "Swinging high over a sunlit valley",
+        isConceptArt: true,
       },
       {
         src: "/images/games/dor.jpg",
-        alt: "Hilltop momentum at sunset",
-      },
-      {
-        src: "/images/hero-landscape.jpg",
-        alt: "Giant banyan overlooking river ghats",
-      },
-      {
-        src: "/images/our-world-map.jpg",
-        alt: "Playgrounds region",
+        alt: "Open sky momentum concept",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Momentum-based pendulum swinging physics",
+      "Expansive sunlit natural landscapes",
+      "Endlessly replayable flow-state traversal",
+    ],
+    mechanics: [
+      "Build Arc Speed — Time pumps at the bottom of the swing.",
+      "Precision Release — Let go at peak angle to fly further.",
+    ],
+    relatedGames: ["dor", "water-woman", "jugaad"],
   },
   {
+    id: "jugaad",
     slug: "jugaad",
     title: "Jugaad",
-    subtitle: "Make It Work",
-    shortTag: "Sandbox • PC",
-    genre: "Sandbox",
-    categories: ["Adventure", "Multiplayer"],
-    region: "Streets",
-    platform: "Windows • Mac",
-    platforms: ["Windows", "Mac", "In Development"],
-    summary:
-      "A physics-based contraption sandbox inspired by everyday Indian resourcefulness. Build wildly inventive solutions from bamboo, bicycle wheels, fans, and springs.",
-    description:
-      "Combine 16 modular everyday parts across 42 handcrafted challenges in miniature Indian workshops. If it looks ridiculous and still works, it's pure jugaad.",
+    tagline: "If it works, it works.",
+    shortTag: "Sandbox • Physics",
+    shortDescription:
+      "A creative engineering sandbox where players construct unconventional machines using wheels, fans, ropes, platforms and other components to overcome challenges across land, water and air.",
+    fullDescription:
+      "Combine everyday mechanical parts—wheels, fans, ropes, springs, and wooden frames—into improvised contraptions and vehicles. Test wild ideas, iterate on physics failures, and solve challenges your own way.",
+    genres: ["Adventure", "Physics"],
+    region: "Workshop",
+    platforms: ["In Development"],
     status: "In Development",
-    accent: "forestGreen",
-    themes: ["Contraption Physics", "42 Challenges", "Workshop Sandbox"],
-    featured: true,
-    artwork: "/images/games/jugaad.jpg",
-    artworkAlt:
-      "Wooden workshop table with crossed brass wrenches, bamboo gears, and warm lantern light",
+    theme: {
+      primary: "#D99A39",
+      accent: "#738285",
+      surface: "#1A1916",
+    },
+    coverImage: "/images/games/jugaad.jpg",
+    coverAlt:
+      "Concept artwork of a wooden workshop table with brass wrenches and mechanical gears",
+    heroImage: "/images/games/jugaad.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/games/jugaad.jpg",
-        alt: "Jugaad workshop table with brass tools and gears",
+        alt: "Workshop table with tools and gears",
+        isConceptArt: true,
       },
       {
         src: "/images/world-diorama.jpg",
-        alt: "Windmill workshop on ancient banyan roots",
-      },
-      {
-        src: "/images/studio-workspace.jpg",
-        alt: "Behind-the-scenes studio craft",
-      },
-      {
-        src: "/images/our-world-map.jpg",
-        alt: "Grove World diorama",
+        alt: "Mechanical workshop inside the Grove neighbourhood",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Open-ended contraption and vehicle building",
+      "Modular wheels, fans, ropes, and platforms",
+      "Land, water, and air physics experimentation",
+    ],
+    mechanics: [
+      "Assemble & Wire — Connect structural and powered components.",
+      "Test & Iterate — Refine balance, thrust, and durability.",
+    ],
+    relatedGames: ["dor", "dabba", "jhula"],
+    featured: true,
   },
   {
+    id: "jalebi-wala",
     slug: "jalebi-wala",
     title: "Jalebi Wala",
-    subtitle: "Mela Sweet-Shop Craft",
-    shortTag: "Simulation • Mobile",
-    genre: "Simulation",
-    categories: ["Casual"],
-    region: "Festivals",
-    platform: "Android • iOS",
-    platforms: ["Android", "iOS", "In Development"],
-    summary:
-      "A portrait cooking and sweet-shop simulation inspired by Indian mela stalls. Draw every jalebi freehand in a hot kadai, dip in saffron syrup, and serve the crowd.",
-    description:
-      "Swirl golden batter spirals with your finger, flip at the exact crisp moment, soak in warm chashni, and upgrade your bustling mela stall.",
+    tagline: "Give deliciousness a little twist.",
+    shortTag: "Simulation • Casual",
+    shortDescription:
+      "A mobile-first cooking and shop-management game where players draw jalebis freehand, fry both sides in a traditional kadai, dip them in sugar syrup and serve customers before their patience runs out.",
+    fullDescription:
+      "Swirl golden batter spirals freehand into bubbling oil, flip each jalebi at the right crisp moment, soak in warm sugar syrup, and serve eager customers at your traditional sweet shop.",
+    genres: ["Casual", "Simulation"],
+    region: "Kitchen",
+    platforms: ["Mobile-First (In Development)"],
     status: "In Development",
-    accent: "marigold",
-    themes: ["Freehand Drawing", "Mela Stall", "Tactile Cooking"],
-    artwork: "/images/world-diorama.jpg",
-    artworkAlt:
-      "Warm lantern-lit Indian festival stall and courtyard diorama",
+    theme: {
+      primary: "#F09B36",
+      accent: "#F4E5C6",
+      surface: "#21150D",
+    },
+    coverImage: "/images/world-diorama.jpg",
+    coverAlt:
+      "Concept diorama artwork representing the sweet-shop stall environment",
+    heroImage: "/images/world-diorama.jpg",
+    isConceptArt: true,
     screenshots: [
       {
         src: "/images/world-diorama.jpg",
-        alt: "Mela stall diorama",
+        alt: "Traditional stall diorama concept",
+        isConceptArt: true,
       },
       {
         src: "/images/games/chairush.jpg",
-        alt: "Warm evening street food atmosphere",
-      },
-      {
-        src: "/images/games/rangoli-rush.jpg",
-        alt: "Festive evening glow",
-      },
-      {
-        src: "/images/games/baraat.jpg",
-        alt: "Celebration street lights",
+        alt: "Warm evening street shop lighting",
+        isConceptArt: true,
       },
     ],
+    features: [
+      "Freehand jalebi batter drawing in a traditional kadai",
+      "Two-sided frying and sugar-syrup dipping",
+      "Customer patience and shop-management loop",
+    ],
+    mechanics: [
+      "Freehand Swirl — Draw clean spirals directly into hot oil.",
+      "Fry & Dip — Flip evenly and soak in warm syrup before serving.",
+    ],
+    relatedGames: ["chairush", "dabba", "rangoli-rush"],
   },
 ];
 
 export const featuredGames = gamesCatalogue.filter((game) => game.featured);
 
+/** Only returns genres that actually have at least one game in the catalogue */
+export function getAvailableGenres(): readonly GameGenre[] {
+  const present = new Set<GameGenre>();
+  for (const game of gamesCatalogue) {
+    for (const genre of game.genres) {
+      present.add(genre);
+    }
+  }
+  return preferredGenreOrder.filter((g) => present.has(g));
+}
+
 export function getGameBySlug(slug: string): GameEntry | undefined {
   return gamesCatalogue.find((g) => g.slug === slug);
+}
+
+export function getRelatedGames(game: GameEntry): readonly GameEntry[] {
+  return game.relatedGames
+    .map((slug) => getGameBySlug(slug))
+    .filter((entry): entry is GameEntry => Boolean(entry));
 }
 
 export interface WorldRegionInfo {
@@ -462,7 +546,7 @@ export const worldRegions: readonly WorldRegionInfo[] = [
     gamesLabel: "ChaiRush • Dabba",
     description:
       "Bustling lanes, roadside tea stalls, and tiffin routes humming with everyday Indian rhythm.",
-    gameSlugs: ["chai-rush", "dabba"],
+    gameSlugs: ["chairush", "dabba"],
     pinPosition: { top: "48%", left: "77%" },
     cameraFocus: "75% 48%",
   },

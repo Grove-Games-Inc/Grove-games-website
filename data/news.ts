@@ -37,7 +37,7 @@ export const newsArticles: readonly NewsArticle[] = [
       "Instead of treating each game as an isolated island, we began connecting them into a shared universe—Streets, Ghats, Festivals, and Playgrounds—where architecture, colour palettes, and ambient soundscapes echo from one title to the next.",
       "Across our Godot 4 and web builds, we paired deep teal twilight shadows with marigold and antique-gold highlights so every world feels grounded, tactile, and unmistakably ours.",
     ],
-    relatedGameSlug: "chai-rush",
+    relatedGameSlug: "chairush",
   },
   {
     slug: "water-woman-first-playtest-results",

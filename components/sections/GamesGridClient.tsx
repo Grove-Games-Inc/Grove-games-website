@@ -1,42 +1,64 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
-  gameCategories,
   gamesCatalogue,
-  type GameCategory,
+  getAvailableGenres,
   type GameEntry,
+  type GameGenre,
 } from "@/data/games";
 
-function GameCard({ game }: { game: GameEntry }) {
+const SCROLL_STORAGE_KEY = "grove_games_scroll_y";
+
+function GameCard({
+  game,
+  prominent = false,
+  onNavigate,
+}: {
+  game: GameEntry;
+  prominent?: boolean;
+  onNavigate: () => void;
+}) {
   return (
     <Link
       href={`/games/${game.slug}`}
-      className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-white/15 bg-[#0A1F26] shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-0.5 hover:border-antique-gold/80 hover:shadow-xl hover:shadow-black/50"
+      onClick={onNavigate}
+      className="group relative aspect-[16/10] overflow-hidden rounded-lg border border-[#465A55]/75 bg-[#0D282E] transition-colors duration-200 focus-visible:border-[#FFB547] hover:border-[#FFB547]"
     >
       <Image
-        src={game.artwork}
-        alt={game.artworkAlt}
+        src={game.coverImage}
+        alt={game.coverAlt}
         fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        className="object-cover object-center saturate-[1.1] transition-transform duration-500 group-hover:scale-105"
+        sizes={
+          prominent
+            ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+        }
+        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#051217]/95 via-[#051217]/30 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#041419]/95 via-[#041419]/40 to-transparent"
       />
+
       {game.playUrl && (
-        <span className="absolute top-3 right-3 rounded-full border border-antique-gold/75 bg-[#06181F]/85 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] uppercase text-antique-gold">
+        <span className="absolute top-2.5 right-2.5 rounded-md border border-[#FFB547]/70 bg-[#061B22]/90 px-2 py-0.5 text-[10px] font-semibold tracking-[0.1em] uppercase text-[#FFB547]">
           Playable
         </span>
       )}
-      <div className="absolute inset-x-0 bottom-0 px-3.5 pb-3.5 pt-8 text-center">
-        <h2 className="font-display text-base font-bold tracking-tight text-ivory-white transition-colors group-hover:text-antique-gold sm:text-lg">
+
+      <div className="absolute inset-x-0 bottom-0 px-3.5 pt-8 pb-3.5 text-center">
+        <h2
+          className={`font-display font-bold tracking-tight text-[#F5E6CF] transition-colors group-hover:text-[#FFB547] ${
+            prominent ? "text-base sm:text-lg" : "text-sm sm:text-base"
+          }`}
+        >
           {game.title}
         </h2>
-        <p className="mt-0.5 text-[11px] font-medium text-ivory-white/75">
+        <p className="mt-0.5 text-[11px] font-medium text-[#C6CECA]">
           {game.shortTag}
         </p>
       </div>
@@ -45,69 +67,128 @@ function GameCard({ game }: { game: GameEntry }) {
 }
 
 export function GamesGridClient() {
-  const [selectedCategory, setSelectedCategory] = useState<
-    "All" | GameCategory
-  >("All");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const availableGenres = getAvailableGenres();
+
+  const genreParam = searchParams.get("genre");
+  const initialGenre: "All" | GameGenre =
+    genreParam && availableGenres.includes(genreParam as GameGenre)
+      ? (genreParam as GameGenre)
+      : "All";
+
+  const [selectedGenre, setSelectedGenre] = useState<"All" | GameGenre>(
+    initialGenre,
+  );
+
+  // Restore scroll position when returning from a game detail page
+  useEffect(() => {
+    const savedY = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+    if (savedY) {
+      const y = Number.parseInt(savedY, 10);
+      if (!Number.isNaN(y) && y > 0) {
+        window.requestAnimationFrame(() => window.scrollTo(0, y));
+      }
+      sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+    }
+  }, []);
+
+  const handleSelectGenre = (genre: "All" | GameGenre) => {
+    setSelectedGenre(genre);
+    const nextUrl =
+      genre === "All" ? "/games" : `/games?genre=${encodeURIComponent(genre)}`;
+    router.replace(nextUrl, { scroll: false });
+  };
+
+  const handleSaveScroll = () => {
+    sessionStorage.setItem(SCROLL_STORAGE_KEY, String(window.scrollY));
+  };
 
   const filteredGames =
-    selectedCategory === "All"
+    selectedGenre === "All"
       ? gamesCatalogue
-      : gamesCatalogue.filter((game) =>
-          game.categories.includes(selectedCategory),
-        );
+      : gamesCatalogue.filter((game) => game.genres.includes(selectedGenre));
 
-  const showMockupTwoRowLayout =
-    selectedCategory === "All" && filteredGames.length === 9;
-  const topRow = showMockupTwoRowLayout ? filteredGames.slice(0, 4) : [];
-  const bottomRow = showMockupTwoRowLayout ? filteredGames.slice(4, 9) : [];
+  const useEditorialRows =
+    selectedGenre === "All" && filteredGames.length >= 5;
+  const firstRow = useEditorialRows ? filteredGames.slice(0, 4) : [];
+  const remainingRows = useEditorialRows ? filteredGames.slice(4) : [];
 
   return (
     <div>
-      {/* Filter Pills */}
+      {/* Metadata-driven Genre Filter Pills */}
       <div
         role="tablist"
-        aria-label="Filter games by category"
-        className="flex flex-wrap items-center gap-2.5"
+        aria-label="Filter games by genre"
+        className="flex flex-wrap items-center gap-2"
       >
-        {gameCategories.map((category) => {
-          const isActive = selectedCategory === category;
+        <button
+          type="button"
+          role="tab"
+          aria-selected={selectedGenre === "All"}
+          onClick={() => handleSelectGenre("All")}
+          className={`rounded-md px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
+            selectedGenre === "All"
+              ? "bg-[#FFB547] text-[#061B22]"
+              : "border border-[#465A55] bg-[#061B22]/75 text-[#C6CECA] hover:border-[#FFB547]/70 hover:text-[#F5E6CF]"
+          }`}
+        >
+          All
+        </button>
+
+        {availableGenres.map((genre) => {
+          const isActive = selectedGenre === genre;
           return (
             <button
-              key={category}
+              key={genre}
               type="button"
               role="tab"
               aria-selected={isActive}
-              onClick={() => setSelectedCategory(category)}
-              className={`rounded-full px-5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+              onClick={() => handleSelectGenre(genre)}
+              className={`rounded-md px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
                 isActive
-                  ? "bg-antique-gold text-[#06181F] shadow-md shadow-black/25"
-                  : "border border-white/25 bg-[#06181F]/65 text-ivory-white/85 backdrop-blur-sm hover:border-antique-gold/65 hover:text-ivory-white"
+                  ? "bg-[#FFB547] text-[#061B22]"
+                  : "border border-[#465A55] bg-[#061B22]/75 text-[#C6CECA] hover:border-[#FFB547]/70 hover:text-[#F5E6CF]"
               }`}
             >
-              {category}
+              {genre}
             </button>
           );
         })}
       </div>
 
-      {/* 4-col top row + 5-col bottom row matching Screen 2 of mockup */}
-      {showMockupTwoRowLayout ? (
+      {/* Scalable 4-card lead row + 5-column rows (matches reference & scales to N games) */}
+      {useEditorialRows ? (
         <div className="mt-7 space-y-5">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {topRow.map((game) => (
-              <GameCard key={game.slug} game={game} />
+            {firstRow.map((game) => (
+              <GameCard
+                key={game.slug}
+                game={game}
+                prominent
+                onNavigate={handleSaveScroll}
+              />
             ))}
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {bottomRow.map((game) => (
-              <GameCard key={game.slug} game={game} />
+            {remainingRows.map((game) => (
+              <GameCard
+                key={game.slug}
+                game={game}
+                onNavigate={handleSaveScroll}
+              />
             ))}
           </div>
         </div>
       ) : (
         <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filteredGames.map((game) => (
-            <GameCard key={game.slug} game={game} />
+            <GameCard
+              key={game.slug}
+              game={game}
+              prominent
+              onNavigate={handleSaveScroll}
+            />
           ))}
         </div>
       )}

@@ -113,16 +113,17 @@ export const sceneManifest: Record<SceneId, SceneConfig> = {
   games: {
     id: "games",
     background: {
-      src: "/images/hero-landscape.jpg",
-      alt: "Historic stone fort ridge and twilight sky",
-      objectPosition: "75% 30%",
-      parallaxFactor: 0.35,
+      // Drop in "/images/scenes/games-master.webp" when supplied; uses left fort ridge from home-master meanwhile
+      src: "/images/scenes/home-master.webp",
+      alt: "Historic Indian stone fort on a forested hillside overlooking the Grove valley",
+      objectPosition: "12% 38%",
+      parallaxFactor: 0.25,
       pixelArt: true,
     },
     midground: {
       src: null,
       alt: "Forested ridge and fort battlements",
-      parallaxFactor: 0.7,
+      parallaxFactor: 0.6,
       pixelArt: true,
     },
     sprites: [],
