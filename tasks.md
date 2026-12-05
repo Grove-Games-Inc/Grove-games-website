@@ -47,10 +47,10 @@ Follow `CLAUDE.md` and `reference.jpg`. Complete one phase at a time, validate, 
 
 ## Phase 5: Accessibility, Motion and Optimisation
 
-- [ ] Audit semantic landmarks, keyboard navigation, focus states, ARIA attributes, and WCAG contrast
-- [ ] Refine subtle CSS animations and verify `prefers-reduced-motion` behaviour
-- [ ] Audit image priority/lazy-loading, Core Web Vitals, and minimal client JS
-- [ ] Validate Phase 5
+- [x] Audit semantic landmarks, keyboard navigation, focus states, ARIA attributes, and WCAG contrast
+- [x] Refine subtle CSS animations and verify `prefers-reduced-motion` behaviour
+- [x] Audit image priority/lazy-loading, Core Web Vitals, and minimal client JS
+- [x] Validate Phase 5 (`npm run typecheck`, `npm run lint`, `npm run build`)
 
 ---
 
