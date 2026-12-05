@@ -1,4 +1,4 @@
-export type GameStatus = "Concept Exploration" | "In Early Development";
+export type GameStatus = "Playable Prototype" | "In Development";
 
 export type HeritageAccent =
   | "forestGreen"
@@ -10,12 +10,15 @@ export type HeritageAccent =
 export interface GameEntry {
   slug: string;
   title: string;
-  workingTitleNote: string;
-  tagline: string;
+  subtitle: string;
+  genre: string;
+  platform: string;
   summary: string;
   status: GameStatus;
   accent: HeritageAccent;
   themes: readonly string[];
+  featured?: boolean;
+  playUrl?: string;
   artwork?: string;
   artworkAlt?: string;
 }
@@ -52,45 +55,127 @@ export const heritageAccentStyles: Record<
 };
 
 /**
- * Local typed studio concept explorations.
- * Grove Games is an emerging independent studio; entries below are early
- * unconfirmed concepts and prototypes rather than released titles.
+ * Grove Games catalogue — sourced directly from active studio repositories
+ * in https://github.com/Grove-Games-Inc.
  */
 export const gamesCatalogue: readonly GameEntry[] = [
   {
-    slug: "courtyard-chronicles",
-    title: "Project Courtyard",
-    workingTitleNote: "Unconfirmed working concept",
-    tagline: "Everyday neighbourhood wonder woven into tactile play.",
+    slug: "jugaad",
+    title: "JUGAAD",
+    subtitle: "Make It Work",
+    genre: "Physics Contraption Builder",
+    platform: "Godot 4",
     summary:
-      "An early exploration inspired by Indian rooftops, monsoon alleys, gully cricket afternoons, and shared chai-stall stories — designed around curiosity, warmth, and playful discovery.",
-    status: "In Early Development",
-    accent: "marigold",
-    themes: ["Everyday India", "Tactile Exploration", "Playful Storytelling"],
+      "A physics-based competitive contraption game inspired by everyday Indian resourcefulness. Build wildly different solutions from 16 modular everyday items — bamboo, bicycle wheels, old fans, buckets, and springs — across 42 handcrafted challenges in miniature Indian worlds.",
+    status: "In Development",
+    accent: "forestGreen",
+    themes: ["Contraption Physics", "42 Challenges", "Miniature Indian Worlds"],
+    featured: true,
     artwork: "/images/hero-world.webp",
     artworkAlt:
-      "Concept diorama of a floating Indian courtyard world resting on ancient banyan roots",
+      "Miniature Indian courtyard and windmill workshop resting on ancient banyan roots",
   },
   {
-    slug: "roots-of-the-grove",
-    title: "Project Canopy",
-    workingTitleNote: "Unconfirmed working concept",
-    tagline: "Living ecosystems shaped by patience, craft, and seasons.",
+    slug: "jalebi-wala",
+    title: "Jalebi Wala",
+    subtitle: "Mela Sweet-Shop Craft",
+    genre: "Cooking & Shop Management",
+    platform: "Rust · WebAssembly · Mobile",
     summary:
-      "A quiet world-building concept examining how miniature communities grow around ancient trees, monsoon rhythms, and handmade contraptions.",
-    status: "Concept Exploration",
-    accent: "forestGreen",
-    themes: ["Living Worlds", "Nature & Craft", "Atmospheric Play"],
+      "A portrait cooking and sweet-shop game inspired by Indian mela stalls. Draw every jalebi freehand in a traditional kadai, fry both sides evenly, dip in sugar syrup, and serve eager customers before their patience runs out.",
+    status: "In Development",
+    accent: "marigold",
+    themes: ["Freehand Drawing", "Mela Stall", "Mobile-First"],
+    featured: true,
   },
   {
-    slug: "monsoon-folklore",
-    title: "Project Katha",
-    workingTitleNote: "Unconfirmed working concept",
-    tagline: "Oral folklore reimagined as an intimate interactive journey.",
+    slug: "dor",
+    title: "DOR",
+    subtitle: "Better Together, Worse Together",
+    genre: "Rope-Physics Co-op",
+    platform: "TypeScript · Web · Mobile",
     summary:
-      "An atmospheric narrative study drawing from regional architecture, music, and twilight storytelling traditions without relying on spectacle over heart.",
-    status: "Concept Exploration",
+      "A tactile rope-physics adventure built around shared momentum and trust. Tethered together by a single cord, every leap, swing, and misstep ripples between partners.",
+    status: "In Development",
+    accent: "heritageIvory",
+    themes: ["Rope Physics", "Co-op Play", "Shared Momentum"],
+    featured: true,
+  },
+  {
+    slug: "chai-rush-blitz",
+    title: "Chai Rush Blitz",
+    subtitle: "Roadside Kulhad Arcade",
+    genre: "Fast-Paced Arcade",
+    platform: "Godot 4",
+    summary:
+      "Step behind a bustling Indian roadside chai stall. Brew, pour, and serve steaming cups to an impatient street crowd in a crisp, high-energy arcade rush.",
+    status: "In Development",
+    accent: "marigold",
+    themes: ["Chai Stall", "Arcade Rush", "Everyday India"],
+    featured: true,
+  },
+  {
+    slug: "water-woman",
+    title: "Water Woman",
+    subtitle: "Balance in Motion",
+    genre: "Arcade Balance & Collection",
+    platform: "TypeScript · Web",
+    summary:
+      "Play as a girl balancing a water pot overhead while sliding and gliding through motion to collect water along the way.",
+    status: "Playable Prototype",
+    accent: "indigo",
+    themes: ["Playable on Web", "Sliding Motion", "Balance"],
+    featured: true,
+    playUrl: "https://waterwoman.vercel.app",
+  },
+  {
+    slug: "rang",
+    title: "RANG",
+    subtitle: "Every Move Is Art",
+    genre: "Artistic Puzzle Duel",
+    platform: "Godot 4 · Online Duel",
+    summary:
+      "A competitive pattern-and-colour game inspired by traditional Indian rangoli — where every strategic move composes vibrant geometry across the courtyard.",
+    status: "In Development",
     accent: "sindoorRed",
-    themes: ["Cultural Heritage", "Intimate Narrative", "Original IP"],
+    themes: ["Rangoli Art", "Strategy Duel", "Courtyard Craft"],
+  },
+  {
+    slug: "band-baaja",
+    title: "BAND BAAJA",
+    subtitle: "Shaadi Showdown",
+    genre: "Rhythm Action",
+    platform: "Godot 4",
+    summary:
+      "A festive rhythm showdown capturing the brass horns, booming dhol beats, and joyous street energy of an Indian wedding baraat.",
+    status: "In Development",
+    accent: "sindoorRed",
+    themes: ["Rhythm Engine", "Baraat Brass", "Festive Energy"],
+  },
+  {
+    slug: "dabba",
+    title: "DABBA",
+    subtitle: "Deliver the Chaos",
+    genre: "Action Logistics",
+    platform: "Godot 4",
+    summary:
+      "Inspired by the precision and hustle of India's iconic tiffin-delivery networks — route, juggle, and deliver steaming lunchboxes through escalating city chaos.",
+    status: "In Development",
+    accent: "marigold",
+    themes: ["Tiffin Delivery", "Fast Logistics", "Localised"],
+  },
+  {
+    slug: "jhula",
+    title: "JHULA",
+    subtitle: "Never Stop Swinging",
+    genre: "Pendulum Arcade",
+    platform: "TypeScript · Web · Mobile",
+    summary:
+      "A portrait pendulum-physics arcade game driven by pure swing momentum and procedural heights — time each release and never lose your rhythm.",
+    status: "In Development",
+    accent: "indigo",
+    themes: ["Pendulum Physics", "Procedural Worlds", "Portrait Play"],
   },
 ];
+
+export const featuredGames = gamesCatalogue.filter((game) => game.featured);
