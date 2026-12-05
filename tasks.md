@@ -38,10 +38,10 @@ Follow `CLAUDE.md` and `reference.jpg`. Complete one phase at a time, validate, 
 
 ## Phase 4: Game Catalogue and Supporting Pages
 
-- [ ] Populate `data/games.ts` with accurately labelled studio concepts (no fabricated releases, metrics, awards, or openings)
-- [ ] Build `/games`, `/about`, `/careers`, `/news`, and `/contact` routes (`app/games/`, `app/about/`, `app/careers/`, `app/news/`, `app/contact/`)
-- [ ] Ensure consistent header/footer navigation, active states, and per-page metadata
-- [ ] Validate Phase 4
+- [x] Populate `data/games.ts` with accurately labelled studio concepts (no fabricated releases, metrics, awards, or openings)
+- [x] Build `/games`, `/about`, `/careers`, `/news`, and `/contact` routes (`app/games/`, `app/about/`, `app/careers/`, `app/news/`, `app/contact/`)
+- [x] Ensure consistent header/footer navigation, active states, and per-page metadata
+- [x] Validate Phase 4 (`npm run typecheck`, `npm run lint`, `npm run build`)
 
 ---
 
