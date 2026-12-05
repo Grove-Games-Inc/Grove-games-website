@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Primary Brand & Reference Palette */
+  --color-forest-black: #0b130d;
+  --color-night-canopy: #0d0f0c;
+  --color-deep-grove: #18271a;
+  --color-earth-soil: #140f0b;
+  --color-antique-gold: #e4be70;
+  --color-root-glow: #ffd486;
+  --color-root-amber: #c98a3a;
+  --color-moss-stroke: #8d9e5c;
+  --color-ivory-white: #f5f3eb;
+  --color-muted-sage: #92998c;
+  --color-border-sage: #9a9c8e;
+
+  /* Secondary Indian Heritage Palette (game-specific identities) */
+  --color-forest-green: #214b3d;
+  --color-sindoor-red: #922e24;
+  --color-marigold: #e3a52e;
+  --color-heritage-ivory: #f4e5c6;
+  --color-indigo: #242b3d;
+
+  /* Semantic Surfaces & Borders */
+  --color-surface-base: #0b130d;
+  --color-surface-elevated: #121c14;
+  --color-surface-grove: #18271a;
+  --color-text-primary: #f5f3eb;
+  --color-text-secondary: #d2d7cf;
+  --color-text-muted: #92998c;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Tracking */
+  --tracking-nav: 0.18em;
+  --tracking-eyebrow: 0.24em;
+  --tracking-display: -0.025em;
+  --tracking-wordmark: 0.28em;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+}
+
+:root {
+  color-scheme: dark;
+  --border-subtle: rgba(245, 243, 235, 0.14);
+  --border-gold: rgba(228, 190, 112, 0.42);
+  --border-pill: rgba(228, 224, 210, 0.52);
+  --glow-root: rgba(228, 190, 112, 0.28);
+}
+
+html {
+  background-color: var(--color-forest-black);
+  color: var(--color-ivory-white);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-forest-black);
+  color: var(--color-ivory-white);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(228, 190, 112, 0.28);
+  color: var(--color-ivory-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-antique-gold);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  padding: 0.625rem 1.125rem;
+  background-color: var(--color-antique-gold);
+  color: var(--color-forest-black);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 9999px;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Editorial typography utilities */
+.text-nav {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-nav);
+  text-transform: uppercase;
+}
+
+.text-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-antique-gold);
+}
+
+/* Subtle atmospheric animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up var(--duration-slow) var(--ease-cinematic) both;
+}
+
+.animate-scroll-nudge {
+  animation: scroll-nudge 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
