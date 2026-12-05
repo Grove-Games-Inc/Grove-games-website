@@ -2,27 +2,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Compass, Sprout, TreePine } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Studio",
   description:
-    "About Grove Games — an independent Indian game development studio building original, culturally rooted worlds.",
+    "About Grove Games — an independent Indian game studio creating immersive worlds inspired by Indian culture, stories, and everyday life.",
 };
 
 const studioValues = [
   {
     title: "ORIGINAL IP",
-    body: "We focus on new worlds built from original foundations — shaped by curiosity, visual discipline, and long-term craft rather than passing trends.",
+    body: "We focus on new worlds built from original foundations — from contraption physics in JUGAAD to freehand sweet-making in Jalebi Wala and rope co-op in DOR.",
     Icon: Sprout,
   },
   {
     title: "CULTURAL AUTHENTICITY",
-    body: "Indian heritage enters our work through architecture, sound, everyday humour, and storytelling texture — lived-in and contemporary, never decorative.",
+    body: "Indian heritage enters our work through architecture, sound, everyday humour, and lived-in texture — familiar, forgotten, and imagined worlds made modern.",
     Icon: Compass,
   },
   {
-    title: "LASTING EXPERIENCES",
-    body: "We care about games that reward attention and stay with players over time: tactile worlds with warmth, clarity, and unmistakable atmosphere.",
+    title: "UNIVERSAL IN PLAY",
+    body: "We build across Godot 4, Rust/WebAssembly, and the web so tactile, joyful worlds feel effortless to pick up anywhere.",
     Icon: TreePine,
   },
 ] as const;
@@ -31,28 +32,28 @@ export default function AboutPage() {
   return (
     <PageShell
       eyebrow="THE STUDIO"
-      title="Worlds Grow from Roots"
-      description="Grove Games is an independent Indian game development studio crafting inventive, playful, and deeply human game worlds."
+      title="Indian at Heart. Universal in Play."
+      description={siteConfig.description}
     >
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="text-eyebrow">OUR PHILOSOPHY</p>
           <h2 className="mt-4 font-display text-2xl font-bold tracking-tight text-ivory-white sm:text-3xl">
-            Small, patient, and rooted in craft.
+            Rooted in heritage, built for the modern world.
           </h2>
         </div>
 
         <div className="space-y-5 text-base leading-relaxed text-text-secondary lg:col-span-7">
           <p>
             The most memorable game worlds feel like places that existed before
-            you arrived — shaped by weather, architecture, everyday rituals, and
-            human imagination.
+            you arrived — a bustling roadside chai stall, a terracotta rooftop
+            during monsoon, a wedding baraat echoing down a street, or a quiet
+            courtyard painted in rangoli.
           </p>
           <p>
-            At Grove Games, we are building our studio from the ground up in
-            India with a simple ambition: to create original interactive worlds
-            that feel deeply personal locally while resonating with players
-            everywhere.
+            At Grove Games, we bring the familiar, the forgotten, and the
+            imagined to life through original games crafted with warmth,
+            playful physics, and unmistakable visual identity.
           </p>
         </div>
       </div>
@@ -78,7 +79,7 @@ export default function AboutPage() {
           href="/games"
           className="inline-flex items-center justify-center rounded-full border border-antique-gold/65 px-6 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-ivory-white transition-colors hover:border-antique-gold hover:bg-antique-gold hover:text-forest-black"
         >
-          EXPLORE CONCEPTS
+          EXPLORE OUR GAMES
         </Link>
         <Link
           href="/contact"
