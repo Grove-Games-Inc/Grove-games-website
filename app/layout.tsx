@@ -1,23 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { StudioSplash } from "@/components/splash/StudioSplash";
 import { siteConfig } from "@/lib/site";
 import { colors } from "@/lib/tokens";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans-loaded",
-  display: "swap",
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display-loaded",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -58,10 +43,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`dark ${plusJakarta.variable} ${outfit.variable}`}
-    >
+    <html lang="en" className="dark">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
       <body className="min-h-dvh bg-[#061B22] text-ivory-white antialiased">
         <StudioSplash />
         <a href="#main-content" className="skip-link">

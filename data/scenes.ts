@@ -47,10 +47,10 @@ export const sceneManifest: Record<SceneId, SceneConfig> = {
   home: {
     id: "home",
     background: {
-      src: "/images/hero-landscape.jpg",
-      alt: "Indian valley sky, distant mountains, historic fort, Hanuman hill, and river",
+      src: "/images/scenes/home-master.webp",
+      alt: "Pixel-art Indian valley with historic fort, Hanuman statue and saffron flag, railway viaduct train, riverside ghats, agricultural fields, and Grove Games studio treehouse with three developers overlooking the landscape",
       objectPosition: "center",
-      parallaxFactor: 0.4,
+      parallaxFactor: 0,
       pixelArt: true,
     },
     midground: {

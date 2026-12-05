@@ -5,17 +5,12 @@ import { sceneManifest } from "@/data/scenes";
 
 export function HeroSceneClient() {
   return (
-    <div className="absolute inset-0 overflow-hidden">
+    <div className="relative aspect-video w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto md:h-full">
       <LayeredScene scene={sceneManifest.home} priority />
-
-      {/* Targeted local contrast scrim behind lower-left text only */}
+      {/* Subtle bottom edge blend into page background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_55%_at_22%_52%,rgba(6,27,34,0.68)_0%,rgba(6,27,34,0.22)_55%,transparent_80%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#061B22] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#061B22] to-transparent"
       />
     </div>
   );

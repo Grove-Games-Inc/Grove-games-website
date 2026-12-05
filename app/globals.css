@@ -30,8 +30,8 @@
   --color-text-muted: #98a9ac;
 
   /* Typography */
-  --font-display: var(--font-display-loaded), "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: var(--font-sans-loaded), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
   /* Tracking */
   --tracking-nav: 0.18em;

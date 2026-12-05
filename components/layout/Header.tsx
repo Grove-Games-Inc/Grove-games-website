@@ -51,8 +51,8 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || mobileOpen
-          ? "border-b border-white/10 bg-[#061216]/90 backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-[#061216]/80 to-transparent"
+          ? "border-b border-white/10 bg-[#061B22]"
+          : "border-b border-transparent bg-gradient-to-b from-[#041419]/65 to-transparent"
       }`}
     >
       <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-12 xl:px-16">
