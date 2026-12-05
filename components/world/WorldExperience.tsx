@@ -16,7 +16,6 @@ export function WorldExperience() {
     useState<WorldDistrict | null>(() => getDistrictById(districtParam));
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  // Sync URL ?district= changes (including browser back/forward)
   useEffect(() => {
     setSelectedDistrict(getDistrictById(districtParam));
   }, [districtParam]);
@@ -36,42 +35,50 @@ export function WorldExperience() {
   return (
     <section
       aria-label="Our World interactive Grove universe"
-      className="relative overflow-hidden bg-[#061B22] pt-24 pb-16 sm:pt-28 sm:pb-20"
+      className="relative flex min-h-[calc(100dvh-5rem)] flex-col justify-between overflow-hidden bg-[#061B22] pt-20 pb-8 sm:pt-24"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Left 25-30% (4 cols): Intro & Accessible 7-District Navigation */}
-          <div className="lg:col-span-4 xl:col-span-3">
-            <DistrictNavigation
-              selectedId={selectedDistrict?.id ?? null}
-              hoveredId={hoveredId}
-              onSelect={handleSelectDistrict}
-              onHover={setHoveredId}
-              onReset={handleResetView}
-            />
-          </div>
-
-          {/* Right 70-75% (8-9 cols): Dominant Interactive 2.5D Environment */}
-          <div className="relative lg:col-span-8 xl:col-span-9">
-            <WorldViewport
-              selectedDistrict={selectedDistrict}
-              hoveredId={hoveredId}
-              onSelectDistrict={handleSelectDistrict}
-              onHoverDistrict={setHoveredId}
-              onResetView={handleResetView}
-            />
-
-            {/* Docked District Info Panel (does not cover the world) */}
-            {selectedDistrict && (
-              <div className="mt-4 lg:absolute lg:bottom-4 lg:left-4 lg:z-20 lg:mt-0 lg:w-80">
-                <DistrictInfo
-                  district={selectedDistrict}
-                  onBack={handleResetView}
-                />
-              </div>
-            )}
-          </div>
+      <div className="relative mx-auto w-full max-w-[1440px] flex-1 px-5 sm:px-8 lg:px-12 xl:px-16">
+        {/* Unobtrusive upper-left title block */}
+        <div className="relative z-10 max-w-xs lg:absolute lg:top-4 lg:left-12 xl:left-16">
+          <p className="text-eyebrow">THE GROVE UNIVERSE</p>
+          <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-[#F5E6CF] sm:text-4xl">
+            Our World
+          </h1>
+          <p className="mt-2 text-xs leading-relaxed text-[#C6CECA] sm:text-sm">
+            A growing universe of playful worlds, inspired by the people,
+            places and everyday life around us.
+          </p>
         </div>
+
+        {/* Dominant 75-85% miniature world stage */}
+        <div className="mt-4 lg:mt-0 lg:pl-24">
+          <WorldViewport
+            selectedDistrict={selectedDistrict}
+            hoveredId={hoveredId}
+            onSelectDistrict={handleSelectDistrict}
+            onHoverDistrict={setHoveredId}
+          />
+        </div>
+
+        {/* Restrained contextual info panel when a district is selected */}
+        {selectedDistrict && (
+          <div className="relative z-20 mt-4 lg:absolute lg:bottom-4 lg:left-12 lg:mt-0 xl:left-16">
+            <DistrictInfo
+              district={selectedDistrict}
+              onBack={handleResetView}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Compact bottom district bar */}
+      <div className="relative z-10 mx-auto mt-4 w-full max-w-[1440px] border-t border-white/10 px-5 pt-4 sm:px-8 lg:px-12 xl:px-16">
+        <DistrictNavigation
+          selectedId={selectedDistrict?.id ?? null}
+          hoveredId={hoveredId}
+          onSelect={handleSelectDistrict}
+          onHover={setHoveredId}
+        />
       </div>
     </section>
   );
