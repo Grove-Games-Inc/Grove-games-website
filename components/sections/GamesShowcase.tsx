@@ -1,96 +1,77 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import {
-  featuredGames,
-  gamesCatalogue,
-  heritageAccentStyles,
-} from "@/data/games";
+import { ArrowRight } from "lucide-react";
+import { gamesCatalogue } from "@/data/games";
 
 export function GamesShowcase() {
+  const spotlightGames = gamesCatalogue.slice(0, 6);
+
   return (
     <section
       aria-labelledby="worlds-heading"
-      className="relative border-t border-white/10 bg-[#09100B] py-20 sm:py-28 lg:py-32"
+      className="relative border-t border-white/10 bg-[#07161B] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12 xl:px-14">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-eyebrow">IN DEVELOPMENT</p>
+            <p className="text-eyebrow">OUR GAMES</p>
             <h2
               id="worlds-heading"
-              className="mt-4 font-display text-3xl font-bold tracking-tight text-ivory-white sm:text-4xl"
+              className="mt-3 font-display text-3xl font-bold tracking-tight text-ivory-white sm:text-4xl"
             >
-              WORLDS GROWING IN THE GROVE
+              Original Games Inspired by Indian Life
             </h2>
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-muted-sage sm:text-base">
+              From roadside chai stalls and brass tiffin routes to golden-hour
+              ghats and festive courtyards.
+            </p>
           </div>
 
           <Link
             href="/games"
-            className="group inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] uppercase text-antique-gold transition-colors hover:text-ivory-white"
+            className="group inline-flex items-center gap-2 rounded-full border border-antique-gold/60 bg-antique-gold/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-antique-gold transition-all hover:bg-antique-gold hover:text-[#07161B]"
           >
-            EXPLORE ALL {gamesCatalogue.length} GAMES
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            <span>Explore All {gamesCatalogue.length} Games</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 border-t border-white/10 pt-12 md:grid-cols-2 lg:grid-cols-3">
-          {featuredGames.map((game) => {
-            const accent = heritageAccentStyles[game.accent];
-            return (
-              <article
-                key={game.slug}
-                className={`flex flex-col border-t ${accent.border} pt-6`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={`inline-flex items-center gap-2 border px-2.5 py-0.5 text-[10px] font-medium tracking-[0.16em] uppercase ${accent.badge}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
-                    />
-                    {game.status}
-                  </span>
-                  <span className="text-[11px] tracking-[0.12em] uppercase text-muted-sage">
-                    {game.genre}
-                  </span>
-                </div>
-
-                <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-ivory-white">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {spotlightGames.map((game) => (
+            <Link
+              key={game.slug}
+              href={`/games/${game.slug}`}
+              className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-white/12 bg-[#0B1E24] transition-all duration-300 hover:border-antique-gold/70 hover:shadow-xl hover:shadow-black/40"
+            >
+              <Image
+                src={game.artwork}
+                alt={game.artworkAlt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#051014] via-[#051014]/35 to-transparent"
+              />
+              {game.playUrl && (
+                <span className="absolute top-3.5 right-3.5 rounded-full border border-antique-gold/70 bg-[#07161B]/85 px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-antique-gold backdrop-blur-sm">
+                  Playable Prototype
+                </span>
+              )}
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <h3 className="font-display text-xl font-bold tracking-tight text-ivory-white transition-colors group-hover:text-antique-gold">
                   {game.title}
                 </h3>
-                <p className="mt-1 text-xs font-medium tracking-[0.14em] uppercase text-antique-gold/90">
-                  {game.subtitle}
+                <p className="mt-1 text-xs font-medium text-ivory-white/75">
+                  {game.shortTag}
                 </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-sage">
-                  {game.summary}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-[11px] tracking-[0.14em] uppercase">
-                  <span className="text-muted-sage/85">{game.platform}</span>
-                  {game.playUrl ? (
-                    <a
-                      href={game.playUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-antique-gold transition-colors hover:text-ivory-white"
-                    >
-                      PLAY
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={`/games#${game.slug}`}
-                      className="inline-flex items-center gap-1 text-ivory-white/75 transition-colors hover:text-antique-gold"
-                    >
-                      DETAILS
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
-              </article>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
