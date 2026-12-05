@@ -69,7 +69,7 @@ export function Header() {
         {/* Desktop pill navigation matching mockup */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1.5 lg:flex xl:gap-2.5"
+          className="hidden items-center gap-1 md:flex lg:gap-2.5"
         >
           {primaryNavItems.map((item) => {
             const active = isNavActive(item.href);
@@ -106,7 +106,7 @@ export function Header() {
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-ivory-white transition-colors hover:border-antique-gold hover:text-antique-gold lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-ivory-white transition-colors hover:border-antique-gold hover:text-antique-gold md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -119,7 +119,7 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#061216]/98 px-5 pt-4 pb-8 backdrop-blur-md lg:hidden">
+        <div className="border-t border-white/10 bg-[#061216]/98 px-5 pt-4 pb-8 backdrop-blur-md md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {primaryNavItems.map((item) => {
               const active = isNavActive(item.href);
