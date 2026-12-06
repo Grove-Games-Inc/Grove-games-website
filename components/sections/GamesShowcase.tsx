@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -13,7 +13,32 @@ import { gamesCatalogue } from "@/data/games";
  */
 export function GamesShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeGame = gamesCatalogue[activeIndex] ?? gamesCatalogue[0];
+
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    idx: number,
+  ) => {
+    const count = gamesCatalogue.length;
+    let nextIdx: number | null = null;
+
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      nextIdx = (idx + 1) % count;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIdx = (idx - 1 + count) % count;
+    } else if (event.key === "Home") {
+      nextIdx = 0;
+    } else if (event.key === "End") {
+      nextIdx = count - 1;
+    }
+
+    if (nextIdx !== null) {
+      event.preventDefault();
+      setActiveIndex(nextIdx);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
 
   return (
     <section
@@ -58,9 +83,14 @@ export function GamesShowcase() {
               return (
                 <button
                   key={game.slug}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  tabIndex={isActive ? 0 : -1}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onFocus={() => setActiveIndex(idx)}
                   onClick={() => setActiveIndex(idx)}

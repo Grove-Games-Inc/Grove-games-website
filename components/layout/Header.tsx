@@ -56,7 +56,7 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-12 xl:px-16">
-        {/* Custom SVG Grove emblem + GROVE GAMES stacked wordmark */}
+        {/* Faceted tree emblem + GROVE GAMES wordmark */}
         <Link
           href="/"
           aria-label="Grove Games — Home"
@@ -106,7 +106,7 @@ export function Header() {
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-ivory-white transition-colors hover:border-antique-gold hover:text-antique-gold md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#465A55] bg-[#061B22]/85 text-[#F5E6CF] transition-colors hover:border-[#FFB547] hover:text-[#FFB547] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -119,8 +119,8 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#061216]/98 px-5 pt-4 pb-8 backdrop-blur-md md:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+        <div className="border-t border-white/10 bg-[#061B22] px-5 pt-4 pb-8 md:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
             {primaryNavItems.map((item) => {
               const active = isNavActive(item.href);
               return (
@@ -129,10 +129,10 @@ export function Header() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                  className={`rounded-md px-4 py-3 text-sm font-medium transition-colors ${
                     active
-                      ? "border border-antique-gold/60 bg-antique-gold/10 text-antique-gold"
-                      : "text-ivory-white/85 hover:bg-white/5 hover:text-ivory-white"
+                      ? "border border-[#FFB547]/80 bg-[#FFB547]/10 text-[#FFB547]"
+                      : "text-[#C6CECA] hover:bg-[#0D282E] hover:text-[#F5E6CF]"
                   }`}
                 >
                   {item.label}
@@ -142,9 +142,9 @@ export function Header() {
             <Link
               href={contactCta.href}
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full border border-antique-gold/80 bg-antique-gold/10 px-5 py-3 text-sm font-medium text-antique-gold transition-colors hover:bg-antique-gold hover:text-forest-black"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-md border border-[#465A55] bg-[#0D282E] px-5 py-3 text-sm font-medium text-[#F5E6CF] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
             >
-              <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+              <Gamepad2 className="h-4 w-4 text-[#FFB547]" aria-hidden="true" />
               <span>{contactCta.label}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>

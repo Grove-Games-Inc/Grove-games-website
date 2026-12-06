@@ -37,20 +37,20 @@ export function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="border border-antique-gold/35 bg-deep-grove/35 p-8 sm:p-10"
+        className="rounded-md border border-[#FFB547]/45 bg-[#041419] p-6 sm:p-8"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
-            className="mt-0.5 h-6 w-6 shrink-0 text-antique-gold"
+            className="mt-0.5 h-6 w-6 shrink-0 text-[#FFB547]"
             strokeWidth={1.5}
             aria-hidden="true"
           />
           <div>
-            <p className="text-eyebrow">MESSAGE PREPARED</p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-ivory-white">
+            <p className="text-eyebrow">Message Prepared</p>
+            <h2 className="mt-2 font-display text-2xl font-bold text-[#F5E6CF]">
               Thank you for reaching out, {name.trim()}.
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#C6CECA] sm:text-base">
               This preview captures your note locally while Grove Games
               finalises its public inbox and backend delivery. No data was sent
               to a third-party service.
@@ -64,9 +64,9 @@ export function ContactForm() {
                 setMessage("");
                 setSubmitted(false);
               }}
-              className="mt-6 inline-flex items-center justify-center rounded-full border border-border-sage/75 px-5 py-2 text-[11px] font-medium tracking-[0.18em] uppercase text-ivory-white transition-colors hover:border-antique-gold hover:text-antique-gold"
+              className="mt-6 inline-flex items-center justify-center rounded-md border border-[#465A55] bg-[#0D282E] px-4 py-2 text-xs font-semibold text-[#F5E6CF] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
             >
-              SEND ANOTHER NOTE
+              Send Another Note
             </button>
           </div>
         </div>
@@ -80,7 +80,7 @@ export function ContactForm() {
         <div
           id="contact-error"
           role="alert"
-          className="border border-sindoor-red/70 bg-sindoor-red/15 px-4 py-3 text-sm text-heritage-ivory"
+          className="rounded-md border border-sindoor-red/70 bg-sindoor-red/15 px-4 py-3 text-sm text-[#F5E6CF]"
         >
           {error}
         </div>
@@ -89,7 +89,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-[11px] font-medium tracking-[0.18em] uppercase text-ivory-white/85"
+            className="block text-xs font-medium text-[#C6CECA]"
           >
             Your Name
           </label>
@@ -102,14 +102,14 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="mt-2.5 w-full border border-white/15 bg-surface-elevated px-4 py-3 text-sm text-ivory-white placeholder:text-muted-sage/70 transition-colors focus:border-antique-gold focus:outline-none"
+            className="mt-2 w-full rounded-md border border-[#465A55] bg-[#041419] px-4 py-2.5 text-sm text-[#F5E6CF] placeholder:text-[#8C9D9B] transition-colors focus:border-[#FFB547] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-[11px] font-medium tracking-[0.18em] uppercase text-ivory-white/85"
+            className="block text-xs font-medium text-[#C6CECA]"
           >
             Email Address
           </label>
@@ -122,7 +122,7 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-2.5 w-full border border-white/15 bg-surface-elevated px-4 py-3 text-sm text-ivory-white placeholder:text-muted-sage/70 transition-colors focus:border-antique-gold focus:outline-none"
+            className="mt-2 w-full rounded-md border border-[#465A55] bg-[#041419] px-4 py-2.5 text-sm text-[#F5E6CF] placeholder:text-[#8C9D9B] transition-colors focus:border-[#FFB547] focus:outline-none"
           />
         </div>
       </div>
@@ -130,7 +130,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="contact-topic"
-          className="block text-[11px] font-medium tracking-[0.18em] uppercase text-ivory-white/85"
+          className="block text-xs font-medium text-[#C6CECA]"
         >
           Topic
         </label>
@@ -139,10 +139,10 @@ export function ContactForm() {
           name="topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          className="mt-2.5 w-full border border-white/15 bg-surface-elevated px-4 py-3 text-sm text-ivory-white transition-colors focus:border-antique-gold focus:outline-none"
+          className="mt-2 w-full rounded-md border border-[#465A55] bg-[#041419] px-4 py-2.5 text-sm text-[#F5E6CF] transition-colors focus:border-[#FFB547] focus:outline-none"
         >
           {inquiryTopics.map((item) => (
-            <option key={item} value={item} className="bg-forest-black text-ivory-white">
+            <option key={item} value={item} className="bg-[#061B22] text-[#F5E6CF]">
               {item}
             </option>
           ))}
@@ -152,7 +152,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="contact-message"
-          className="block text-[11px] font-medium tracking-[0.18em] uppercase text-ivory-white/85"
+          className="block text-xs font-medium text-[#C6CECA]"
         >
           Message
         </label>
@@ -164,16 +164,16 @@ export function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us about your inquiry or idea..."
-          className="mt-2.5 w-full resize-y border border-white/15 bg-surface-elevated px-4 py-3 text-sm leading-relaxed text-ivory-white placeholder:text-muted-sage/70 transition-colors focus:border-antique-gold focus:outline-none"
+          className="mt-2 w-full resize-y rounded-md border border-[#465A55] bg-[#041419] px-4 py-2.5 text-sm leading-relaxed text-[#F5E6CF] placeholder:text-[#8C9D9B] transition-colors focus:border-[#FFB547] focus:outline-none"
         />
       </div>
 
-      <div className="pt-2">
+      <div className="pt-1">
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-antique-gold/75 px-7 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase text-ivory-white transition-colors duration-200 hover:border-antique-gold hover:bg-antique-gold hover:text-forest-black"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#FFB547] px-6 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#061B22] transition-colors duration-200 hover:bg-[#FFD486]"
         >
-          PREPARE MESSAGE
+          Prepare Message
         </button>
       </div>
     </form>

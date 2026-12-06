@@ -45,34 +45,34 @@ export default async function NewsArticlePage({
     : undefined;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#07161B] text-ivory-white">
+    <div className="flex min-h-dvh flex-col bg-[#061B22] text-[#F5E6CF]">
       <Header />
       <main id="main-content" className="flex-1 pt-28 pb-24 sm:pt-32">
         <article className="mx-auto max-w-4xl px-5 sm:px-8">
           <Link
             href="/news"
-            className="inline-flex items-center gap-2 text-sm font-medium text-ivory-white/80 transition-colors hover:text-antique-gold"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#C6CECA] transition-colors hover:text-[#FFB547]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>All News</span>
           </Link>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 text-xs">
-            <span className="rounded-full border border-antique-gold/50 bg-antique-gold/10 px-3 py-1 font-medium text-antique-gold">
+            <span className="rounded-md border border-[#FFB547]/45 bg-[#FFB547]/10 px-2.5 py-0.5 font-medium text-[#FFB547]">
               {article.category}
             </span>
-            <span className="text-muted-sage">{article.date}</span>
+            <span className="text-[#8C9D9B]">{article.date}</span>
             <span className="text-white/25" aria-hidden="true">
               &middot;
             </span>
-            <span className="text-muted-sage">{article.readTime}</span>
+            <span className="text-[#8C9D9B]">{article.readTime}</span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-ivory-white sm:text-5xl">
+          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F5E6CF] sm:text-5xl">
             {article.title}
           </h1>
 
-          <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-[#061216]">
+          <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-lg border border-[#465A55]/70 bg-[#041419]">
             <Image
               src={article.coverImage}
               alt={article.coverAlt}
@@ -83,23 +83,23 @@ export default async function NewsArticlePage({
             />
           </div>
 
-          <div className="mt-10 space-y-6 text-base leading-relaxed text-ivory-white/85 sm:text-lg">
+          <div className="mt-10 space-y-6 text-base leading-relaxed text-[#C6CECA] sm:text-lg">
             {article.body.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
           </div>
 
           {relatedGame && (
-            <div className="mt-12 flex flex-col justify-between gap-4 rounded-2xl border border-antique-gold/35 bg-[#0B1E24] p-6 sm:flex-row sm:items-center">
+            <div className="mt-12 flex flex-col justify-between gap-4 rounded-lg border border-[#465A55]/75 bg-[#0D282E]/85 p-6 sm:flex-row sm:items-center">
               <div>
-                <p className="text-eyebrow">FEATURED GAME</p>
-                <p className="mt-1 font-display text-xl font-bold text-ivory-white">
+                <p className="text-eyebrow">Featured Game</p>
+                <p className="mt-1 font-display text-xl font-bold text-[#F5E6CF]">
                   {relatedGame.title} — {relatedGame.shortTag}
                 </p>
               </div>
               <Link
                 href={`/games/${relatedGame.slug}`}
-                className="inline-flex items-center gap-2 rounded-full bg-antique-gold px-5 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#07161B] hover:bg-root-glow"
+                className="inline-flex items-center gap-2 rounded-md bg-[#FFB547] px-5 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#061B22] transition-colors hover:bg-[#FFD486]"
               >
                 <span>View Game</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

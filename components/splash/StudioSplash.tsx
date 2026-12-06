@@ -44,8 +44,8 @@ export function StudioSplash() {
       <div className="relative flex flex-col items-center">
         {/* Falling pixel seed + ripple */}
         <div
-          className={`relative flex h-20 w-20 items-center justify-center transition-[transform,opacity] duration-500 ${
-            phase === "seed" ? "scale-100" : "scale-110"
+          className={`relative flex h-24 w-24 items-center justify-center transition-[transform,opacity] duration-500 ${
+            phase === "seed" ? "scale-100" : "scale-105"
           }`}
         >
           {phase === "seed" ? (
@@ -55,23 +55,28 @@ export function StudioSplash() {
             </div>
           ) : (
             <div className="animate-fade-in-up">
-              <GroveEmblem className="h-16 w-16" />
+              <GroveEmblem className="h-20 w-20" />
             </div>
           )}
         </div>
 
-        {/* Wordmark */}
+        {/* Stacked Wordmark matching the Grove tree crest */}
         <div
-          className={`mt-4 flex flex-col items-center text-center transition-[transform,opacity] duration-500 ${
+          className={`mt-3 flex flex-col items-center text-center transition-[transform,opacity] duration-500 ${
             phase === "sprout" || phase === "fade"
               ? "translate-y-0 opacity-100"
               : "translate-y-2 opacity-0"
           }`}
         >
-          <span className="font-display text-2xl font-extrabold tracking-[0.22em] text-[#F5E6CF]">
-            GROVE GAMES
+          <span className="flex flex-col leading-[0.92] text-[#F5E6CF]">
+            <span className="font-display text-2xl font-extrabold tracking-[0.14em]">
+              GROVE
+            </span>
+            <span className="font-display text-[1.4rem] font-extrabold tracking-[0.13em]">
+              GAMES
+            </span>
           </span>
-          <span className="mt-1.5 text-[11px] font-medium tracking-[0.28em] uppercase text-[#FFB547]/85">
+          <span className="mt-2.5 text-[11px] font-medium tracking-[0.22em] uppercase text-[#FFB547]/85">
             Everyday India &middot; Playable Worlds
           </span>
         </div>
@@ -80,7 +85,7 @@ export function StudioSplash() {
       <button
         type="button"
         onClick={() => setVisible(false)}
-        className="mt-12 rounded-full border border-[#465A55] px-4 py-1.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#C6CECA] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
+        className="mt-10 rounded-md border border-[#465A55] px-4 py-1.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#C6CECA] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
       >
         Skip
       </button>

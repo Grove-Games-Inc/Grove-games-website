@@ -13,7 +13,7 @@ export function Footer() {
               href="/"
               className="inline-flex focus-visible:rounded-sm"
             >
-              <GroveLogo variant="stacked" />
+              <GroveLogo variant="badge" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#8C9D9B]">
               {siteConfig.tagline} {siteConfig.motto}
@@ -33,6 +33,12 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/careers"
+              className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#C6CECA] transition-colors hover:text-[#FFB547]"
+            >
+              Careers
+            </Link>
             <a
               href={siteConfig.githubOrgUrl}
               target="_blank"

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="flex min-h-dvh flex-col bg-[#07161B] text-ivory-white">
+    <div className="flex min-h-dvh flex-col bg-[#061B22] text-[#F5E6CF]">
       <Header />
       <main id="main-content" className="flex-1 pt-16 sm:pt-20">
         <StudioSection asPageHeading />
