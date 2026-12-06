@@ -45,7 +45,7 @@ export function HeroSceneClient() {
       ) : (
         <video
           ref={videoRef}
-          src="/videos/hero-loop.mp4"
+          src="/videos/hero-loop.mp4?v=1080p"
           poster="/images/scenes/home-master.webp"
           autoPlay
           loop
@@ -53,9 +53,15 @@ export function HeroSceneClient() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-center contrast-[1.03]"
         />
       )}
+
+      {/* Subtle anti-banding micro-texture to mask sky compression on large displays */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.025] [background-image:radial-gradient(rgba(245,230,207,0.9)_0.5px,transparent_0.5px)] [background-size:3px_3px]"
+      />
 
       {/* Narrowly targeted local readability scrim behind left hero text & clouds */}
       <div
