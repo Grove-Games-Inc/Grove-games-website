@@ -53,26 +53,26 @@ export function HeroSceneClient() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="h-full w-full object-cover object-center contrast-[1.03]"
+          className="h-full w-full object-cover object-center contrast-[1.04] saturate-[1.04]"
         />
       )}
 
-      {/* Subtle anti-banding micro-texture to mask sky compression on large displays */}
+      {/* Subtle anti-banding film grain */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.025] [background-image:radial-gradient(rgba(245,230,207,0.9)_0.5px,transparent_0.5px)] [background-size:3px_3px]"
+        className="pointer-events-none absolute inset-0 opacity-[0.03] bg-studio-grain"
       />
 
-      {/* Narrowly targeted local readability scrim behind left hero text & clouds */}
+      {/* Top scrim for whisper-clean floating nav legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_38%_42%_at_21%_36%,rgba(4,20,25,0.62)_0%,rgba(4,20,25,0.28)_55%,transparent_80%)] md:block"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#041419]/75 via-[#041419]/25 to-transparent"
       />
 
-      {/* Smooth bottom transition into Games section */}
+      {/* Cinematic lower-third scrim leaving the sky, train viaduct & treehouse untouched */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#061B22] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#061B22] via-[#061B22]/75 to-transparent md:h-[46%]"
       />
     </div>
   );

@@ -31,9 +31,13 @@ export default function GamesPage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="max-w-xl">
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#F5E6CF] sm:text-5xl">
-              Our Games
+          <div className="max-w-2xl">
+            <p className="text-eyebrow">Active Slate &middot; 09 Worlds</p>
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F5E6CF] sm:text-5xl">
+              Our{" "}
+              <span className="font-serif-editorial font-normal italic text-[#FFB547]">
+                Games
+              </span>
             </h1>
             <p className="mt-3 text-base leading-relaxed text-[#C6CECA]">
               Original games inspired by Indian life, places and people.

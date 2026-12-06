@@ -26,12 +26,13 @@ function GameCard({
     <Link
       href={`/games/${game.slug}`}
       onClick={onNavigate}
-      className="group relative aspect-[16/10] overflow-hidden rounded-lg border border-[#465A55]/75 bg-[#0D282E] transition-colors duration-200 focus-visible:border-[#FFB547] hover:border-[#FFB547]"
+      className="group relative block aspect-[16/10] overflow-hidden rounded-lg border border-[#465A55]/75 bg-[#0D282E] transition-colors duration-200 focus-visible:border-[#FFB547] hover:border-[#FFB547]"
     >
       <Image
         src={game.coverImage}
         alt={game.coverAlt}
         fill
+        loading="eager"
         style={{ objectPosition: game.coverPosition }}
         sizes={
           prominent
@@ -42,12 +43,12 @@ function GameCard({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#041419]/95 via-[#041419]/40 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#041419]/95 via-[#041419]/35 to-transparent"
       />
 
       {game.playUrl && (
-        <span className="absolute top-2.5 right-2.5 rounded-md border border-[#FFB547]/70 bg-[#061B22]/90 px-2 py-0.5 text-[10px] font-semibold tracking-[0.1em] uppercase text-[#FFB547]">
-          Playable
+        <span className="font-mono-code absolute top-2.5 right-2.5 rounded-sm border border-[#FFB547]/65 bg-[#041419]/90 px-2 py-0.5 text-[10px] font-medium tracking-[0.12em] uppercase text-[#FFB547]">
+          Live
         </span>
       )}
 
@@ -59,7 +60,7 @@ function GameCard({
         >
           {game.title}
         </h2>
-        <p className="mt-0.5 text-[11px] font-medium text-[#C6CECA]">
+        <p className="font-serif-editorial mt-0.5 text-xs italic text-[#C6CECA]">
           {game.shortTag}
         </p>
       </div>

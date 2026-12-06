@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Code2, Gamepad2, Hammer, Users } from "lucide-react";
 import { LayeredScene } from "@/components/scenes/LayeredScene";
+import { Reveal } from "@/components/ui/Reveal";
 import { sceneManifest } from "@/data/scenes";
 
 const studioPillars = [
@@ -76,13 +77,20 @@ export function StudioSection({
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-          <div className="max-w-[580px]">
-            <p className="text-eyebrow">Independent Studio &middot; India</p>
+          <Reveal className="max-w-[580px]">
+            <p className="text-eyebrow">
+              {asPageHeading
+                ? "Independent Studio · India"
+                : "03 · Independent Studio · India"}
+            </p>
             <HeadingTag
               id="studio-heading"
               className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F5E6CF] sm:text-5xl"
             >
-              The Studio
+              The Studio{" "}
+              <span className="font-serif-editorial font-normal italic text-[#FFB547]">
+                Craft
+              </span>
             </HeadingTag>
             <p className="mt-4 max-w-md text-base leading-relaxed text-[#C6CECA] sm:text-lg">
               A small, passionate team of builders, artists and storytellers
@@ -95,7 +103,7 @@ export function StudioSection({
                 <article key={title} className="flex flex-col">
                   <div className="mb-3 text-[#FFB547]">
                     <Icon
-                      className="h-6 w-6"
+                      className="h-5 w-5"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -114,9 +122,9 @@ export function StudioSection({
               <div className="mt-10">
                 <Link
                   href="/studio"
-                  className="group inline-flex items-center gap-2 rounded-md border border-[#465A55] bg-[#0D282E]/85 px-5 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#F5E6CF] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
+                  className="group inline-flex items-center gap-2 border-b border-[#465A55] pb-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#F5E6CF] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
                 >
-                  <span>Studio Overview</span>
+                  <span>Explore Studio Ethos</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -124,7 +132,7 @@ export function StudioSection({
                 </Link>
               </div>
             )}
-          </div>
+          </Reveal>
 
           {/* Mobile/Tablet seamless studio illustration */}
           <div className="relative mt-10 aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#465A55]/60 lg:hidden">
