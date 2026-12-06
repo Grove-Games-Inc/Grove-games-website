@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import ClickSpark from "@/components/ClickSpark";
 import { StudioSplash } from "@/components/splash/StudioSplash";
 import TargetCursor from "@/components/TargetCursor";
 import { siteConfig } from "@/lib/site";
@@ -75,11 +76,25 @@ export default function RootLayout({
           showLabel={false}
           clickEffect
         />
-        <StudioSplash />
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
-        {children}
+        <ClickSpark
+          sparkColor={["#FFB547", "#F2ECE1"]}
+          sparkSize={10}
+          sparkRadius={22}
+          sparkCount={8}
+          sparkWidth={2}
+          duration={400}
+          easing="ease-out"
+          shape="line"
+          randomness={0.25}
+          className="min-h-dvh"
+          style={{ height: "auto" }}
+        >
+          <StudioSplash />
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
+          {children}
+        </ClickSpark>
       </body>
     </html>
   );
