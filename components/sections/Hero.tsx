@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
 import { HeroSceneClient } from "@/components/sections/HeroSceneClient";
 
 export function Hero() {
@@ -52,6 +52,16 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      {/* Subtle bottom scroll cue */}
+      <a
+        href="#games-showcase"
+        aria-label="Scroll to games slate"
+        className="relative z-10 mx-auto mt-auto hidden items-center gap-2 pb-6 text-[11px] font-medium tracking-[0.18em] uppercase text-[#F5E6CF]/75 transition-colors hover:text-[#FFB547] md:inline-flex"
+      >
+        <span>Scroll</span>
+        <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
     </section>
   );
 }

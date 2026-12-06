@@ -50,15 +50,16 @@ export function StudioSection({ asPageHeading = false }: { asPageHeading?: boole
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="max-w-[580px]">
+          <p className="text-eyebrow">Independent Studio &middot; India</p>
           <HeadingTag
             id="studio-heading"
-            className="font-display text-4xl font-bold tracking-tight text-ivory-white sm:text-5xl"
+            className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F5E6CF] sm:text-5xl"
           >
             The Studio
           </HeadingTag>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-ivory-white/85 sm:text-lg">
+          <p className="mt-4 max-w-md text-base leading-relaxed text-[#C6CECA] sm:text-lg">
             A small, passionate team of builders, artists and storytellers from
-            India creating original games.
+            India creating original games rooted in everyday life.
           </p>
 
           {/* 4-Column Horizontal Pillars with thin divider matching Screen 5 */}
