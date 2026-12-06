@@ -171,7 +171,7 @@ export function ContactForm() {
       <div className="pt-1">
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#FFB547] px-6 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#061B22] transition-colors duration-200 hover:bg-[#FFD486]"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#FFB547] px-6 py-2.5 text-sm font-medium text-[#061B22] transition-colors duration-150 hover:bg-[#FFD486]"
         >
           Prepare Message
         </button>

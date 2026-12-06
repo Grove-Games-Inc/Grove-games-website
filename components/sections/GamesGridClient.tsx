@@ -26,41 +26,40 @@ function GameCard({
     <Link
       href={`/games/${game.slug}`}
       onClick={onNavigate}
-      className="group relative block aspect-[16/10] overflow-hidden rounded-lg border border-[#465A55]/75 bg-[#0D282E] transition-colors duration-200 focus-visible:border-[#FFB547] hover:border-[#FFB547]"
+      className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] transition-colors duration-150 focus-visible:border-[#FFB547] hover:border-[#FFB547]/60"
     >
-      <Image
-        src={game.coverImage}
-        alt={game.coverAlt}
-        fill
-        loading="eager"
-        style={{ objectPosition: game.coverPosition }}
-        sizes={
-          prominent
-            ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-        }
-        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#041419]/95 via-[#041419]/35 to-transparent"
-      />
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#041419]">
+        <Image
+          src={game.coverImage}
+          alt={game.coverAlt}
+          fill
+          loading="eager"
+          style={{ objectPosition: game.coverPosition }}
+          sizes={
+            prominent
+              ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+          }
+          className="object-cover"
+        />
+      </div>
 
-      {game.playUrl && (
-        <span className="font-mono-code absolute top-2.5 right-2.5 rounded-sm border border-[#FFB547]/65 bg-[#041419]/90 px-2 py-0.5 text-[10px] font-medium tracking-[0.12em] uppercase text-[#FFB547]">
-          Live
-        </span>
-      )}
-
-      <div className="absolute inset-x-0 bottom-0 px-3.5 pt-8 pb-3.5 text-center">
-        <h2
-          className={`font-display font-bold tracking-tight text-[#F5E6CF] transition-colors group-hover:text-[#FFB547] ${
-            prominent ? "text-base sm:text-lg" : "text-sm sm:text-base"
-          }`}
-        >
-          {game.title}
-        </h2>
-        <p className="font-serif-editorial mt-0.5 text-xs italic text-[#C6CECA]">
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2
+            className={`font-display font-semibold tracking-tight text-[#F2ECE1] transition-colors group-hover:text-[#FFB547] ${
+              prominent ? "text-base sm:text-lg" : "text-sm sm:text-base"
+            }`}
+          >
+            {game.title}
+          </h2>
+          {game.playUrl && (
+            <span className="shrink-0 text-xs font-medium text-[#FFB547]">
+              Playable
+            </span>
+          )}
+        </div>
+        <p className="mt-1 text-xs text-[#9AB0AC]">
           {game.shortTag}
         </p>
       </div>

@@ -59,7 +59,7 @@ export default function CareersPage() {
             </div>
             <Link
               href="/contact"
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#FFB547] px-6 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-[#061B22] transition-colors hover:bg-[#FFD486]"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#FFB547] px-5 py-2.5 text-sm font-medium text-[#061B22] transition-colors hover:bg-[#FFD486]"
             >
               <span>Start a Conversation</span>
               <ArrowRight

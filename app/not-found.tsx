@@ -20,13 +20,13 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#FFB547] px-6 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#061B22] transition-colors hover:bg-[#FFD486]"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#FFB547] px-6 py-2.5 text-sm font-medium text-[#061B22] transition-colors hover:bg-[#FFD486]"
           >
             Return Home
           </Link>
           <Link
             href="/games"
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-[#465A55] bg-[#0D282E] px-6 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#F5E6CF] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/15 bg-[#0A2229] px-6 py-2.5 text-sm font-medium text-[#F2ECE1] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
           >
             Explore Games
           </Link>

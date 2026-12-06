@@ -53,26 +53,20 @@ export function HeroSceneClient() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="h-full w-full object-cover object-center contrast-[1.04] saturate-[1.04]"
+          className="h-full w-full object-cover object-center"
         />
       )}
 
-      {/* Subtle anti-banding film grain */}
+      {/* Quiet top scrim behind navigation */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.03] bg-studio-grain"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#041419]/75 to-transparent"
       />
 
-      {/* Top scrim for whisper-clean floating nav legibility */}
+      {/* Quiet bottom scrim for lower-third headline readability */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#041419]/75 via-[#041419]/25 to-transparent"
-      />
-
-      {/* Cinematic lower-third scrim leaving the sky, train viaduct & treehouse untouched */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#061B22] via-[#061B22]/75 to-transparent md:h-[46%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#061B22] via-[#061B22]/65 to-transparent md:h-[44%]"
       />
     </div>
   );

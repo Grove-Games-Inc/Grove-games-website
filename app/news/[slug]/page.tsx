@@ -99,7 +99,7 @@ export default async function NewsArticlePage({
               </div>
               <Link
                 href={`/games/${relatedGame.slug}`}
-                className="inline-flex items-center gap-2 rounded-md bg-[#FFB547] px-5 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#061B22] transition-colors hover:bg-[#FFD486]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#FFB547] px-5 py-2.5 text-sm font-medium text-[#061B22] transition-colors hover:bg-[#FFD486]"
               >
                 <span>View Game</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
