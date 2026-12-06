@@ -48,6 +48,7 @@ export function GamesShowcase() {
         <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] lg:grid-cols-12">
           <Link
             href={`/games/${flagshipGame.slug}`}
+            data-cursor="View"
             className="relative aspect-[16/10] w-full overflow-hidden bg-[#041419] lg:col-span-7 lg:aspect-auto lg:min-h-[380px]"
           >
             <Image
@@ -87,6 +88,7 @@ export function GamesShowcase() {
                   href={flagshipGame.playUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="Play"
                   className="inline-flex items-center gap-1.5 rounded-md bg-[#FFB547] px-5 py-2.5 text-sm font-medium text-[#061B22] transition-colors hover:bg-[#FFD486]"
                 >
                   <span>Play prototype</span>
@@ -119,6 +121,7 @@ export function GamesShowcase() {
               <Link
                 key={game.slug}
                 href={`/games/${game.slug}`}
+                data-cursor="View"
                 className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] transition-colors duration-150 hover:border-[#FFB547]/60"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#041419]">

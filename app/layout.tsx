@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { StudioSplash } from "@/components/splash/StudioSplash";
+import { StudioCursor } from "@/components/ui/StudioCursor";
 import { siteConfig } from "@/lib/site";
 import { colors } from "@/lib/tokens";
 import "./globals.css";
@@ -57,6 +58,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-dvh bg-[#061B22] text-ivory-white antialiased">
+        <StudioCursor />
         <StudioSplash />
         <a href="#main-content" className="skip-link">
           Skip to content

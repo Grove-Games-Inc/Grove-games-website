@@ -5,6 +5,7 @@ import Image from "next/image";
 
 export function HeroSceneClient() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const mediaLayerRef = useRef<HTMLDivElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -31,31 +32,72 @@ export function HeroSceneClient() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [reducedMotion]);
 
+  // Subtle GPU cinema depth drift on desktop as visitor scrolls past the hero
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const desktopMq = window.matchMedia("(min-width: 768px)");
+    let rafId: number | null = null;
+
+    const updateParallax = () => {
+      rafId = null;
+      const el = mediaLayerRef.current;
+      if (!el) return;
+
+      if (!desktopMq.matches) {
+        el.style.transform = "";
+        return;
+      }
+
+      const y = Math.min(Math.max(window.scrollY, 0), window.innerHeight * 1.1);
+      const offset = Math.round(y * 0.2 * 10) / 10;
+      el.style.transform = `translate3d(0, ${offset}px, 0) scale(1.03)`;
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    updateParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    desktopMq.addEventListener("change", updateParallax);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      desktopMq.removeEventListener("change", updateParallax);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [reducedMotion]);
+
   return (
     <div className="relative aspect-video w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto md:h-full">
-      {reducedMotion ? (
-        <Image
-          src="/images/scenes/home-master.webp"
-          alt="Pixel-art Indian valley with historic fort, Hanuman statue and saffron flag, railway viaduct train, riverside ghats, agricultural fields, and Grove Games studio treehouse"
-          fill
-          priority
-          sizes="100vw"
-          className="pixelated object-cover object-center"
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          src="/videos/hero-loop.mp4?v=1080p"
-          poster="/images/scenes/home-master.webp"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className="h-full w-full object-cover object-center"
-        />
-      )}
+      <div ref={mediaLayerRef} className="h-full w-full will-change-transform">
+        {reducedMotion ? (
+          <Image
+            src="/images/scenes/home-master.webp"
+            alt="Pixel-art Indian valley with historic fort, Hanuman statue and saffron flag, railway viaduct train, riverside ghats, agricultural fields, and Grove Games studio treehouse"
+            fill
+            priority
+            sizes="100vw"
+            className="pixelated object-cover object-center"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            src="/videos/hero-loop.mp4?v=1080p"
+            poster="/images/scenes/home-master.webp"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center"
+          />
+        )}
+      </div>
 
       {/* Quiet top scrim behind navigation */}
       <div

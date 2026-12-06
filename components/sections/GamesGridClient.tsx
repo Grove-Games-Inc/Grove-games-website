@@ -26,6 +26,7 @@ function GameCard({
     <Link
       href={`/games/${game.slug}`}
       onClick={onNavigate}
+      data-cursor="View"
       className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] transition-colors duration-150 focus-visible:border-[#FFB547] hover:border-[#FFB547]/60"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#041419]">
