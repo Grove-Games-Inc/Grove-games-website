@@ -43,10 +43,10 @@ export function Hero() {
             </Link>
 
             <Link
-              href="/our-world"
+              href="/studio"
               className="inline-flex items-center gap-2 rounded-md border border-[#F5E6CF]/45 bg-[#061B22]/75 px-5 py-2.5 text-[13px] font-medium text-[#F5E6CF] transition-colors duration-200 hover:border-[#FFB547] hover:text-[#FFB547]"
             >
-              <span>Our World</span>
+              <span>The Studio</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>

@@ -17,7 +17,6 @@ export const siteConfig = {
 export const primaryNavItems: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Games", href: "/games" },
-  { label: "Our World", href: "/our-world" },
   { label: "Studio", href: "/studio" },
   { label: "News", href: "/news" },
 ] as const;

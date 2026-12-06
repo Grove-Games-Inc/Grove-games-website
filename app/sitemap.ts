@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/games",
-    "/our-world",
     "/studio",
     "/about",
     "/news",

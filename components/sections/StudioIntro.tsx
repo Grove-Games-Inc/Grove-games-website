@@ -73,8 +73,8 @@ export function StudioIntro() {
         {/* Editorial horizontal studio pillars */}
         <div className="mt-14 grid grid-cols-1 gap-9 border-t border-white/10 pt-12 md:grid-cols-3 md:gap-8 lg:mt-16 lg:gap-14 lg:pt-14">
           {studioPillars.map(({ title, description, Icon }) => (
-            <article key={title} className="flex flex-col">
-              <div className="mb-5 inline-flex h-10 w-10 items-center justify-center border border-antique-gold/30 text-antique-gold">
+            <article key={title} className="studio-pillar flex flex-col">
+              <div className="studio-pillar__icon mb-5 inline-flex h-10 w-10 items-center justify-center border border-antique-gold/30 text-antique-gold">
                 <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
               <h3 className="font-display text-sm font-semibold tracking-[0.2em] uppercase text-ivory-white">
