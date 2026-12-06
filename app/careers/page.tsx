@@ -1,82 +1,100 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Code2, Feather, Music, Palette } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 
 export const metadata: Metadata = {
-  title: "Careers",
+  title: "Careers & Craft",
   description:
-    "Future opportunities and creative disciplines at Grove Games.",
+    "Grow with Grove Games — open studio inquiries across world art, engineering, narrative, and audio.",
 };
 
-const disciplines = [
+const craftAreas = [
   {
-    name: "WORLD & ENVIRONMENT ART",
+    title: "World & Environment Art",
     detail:
-      "Stylised 3D environments, lighting, architectural storytelling, and tactile materials.",
+      "Handcrafted environments, sprite craft, architecture, lighting, and atmosphere rooted in Indian observation.",
+    Icon: Palette,
   },
   {
-    name: "GAMEPLAY & SYSTEMS DESIGN",
+    title: "Gameplay Engineering",
     detail:
-      "Playful interaction loops, approachable mechanics, and moment-to-moment game feel.",
+      "Responsive movement, tactile physics systems, tight input loops, and clean playable prototypes.",
+    Icon: Code2,
   },
   {
-    name: "GAMEPLAY ENGINEERING",
+    title: "Sound & Cultural Storytelling",
     detail:
-      "Maintainable architecture, responsive tooling, and high-craft interactive performance.",
+      "Soundscapes, folk percussion, tactile audio cues, and ambient textures that make places feel lived-in.",
+    Icon: Music,
   },
   {
-    name: "AUDIO & NARRATIVE CRAFT",
+    title: "Narrative & Game Design",
     detail:
-      "Atmospheric soundscapes, music rooted in place, and understated human storytelling.",
+      "Compact story worlds, grounded characters, visual storytelling, and systems shaped around everyday life.",
+    Icon: Feather,
   },
 ] as const;
 
 export default function CareersPage() {
   return (
     <PageShell
-      eyebrow="CAREERS"
-      title="Growing a Craft-First Studio"
-      description="We are an emerging independent studio in our foundational chapter. While there are no open roles listed right now, we always welcome thoughtful introductions from makers who share our love for original worlds."
+      eyebrow="Careers & Craft"
+      title="Build with Grove Games"
+      description="Grove Games is an independent Indian studio shaped by builders, artists, and storytellers who care deeply about original worlds."
     >
-      <div className="border border-antique-gold/25 bg-deep-grove/25 p-8 sm:p-10">
-        <p className="text-eyebrow">CURRENT STATUS</p>
-        <h2 className="mt-3 font-display text-xl font-bold text-ivory-white sm:text-2xl">
-          No open positions at the moment.
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
-          As Grove Games grows into active production, future roles and
-          collaborations will be published here first.
-        </p>
-      </div>
-
-      <div className="mt-16">
-        <p className="text-eyebrow">DISCIPLINES WE VALUE</p>
-        <div className="mt-8 grid grid-cols-1 gap-8 border-t border-white/10 pt-10 md:grid-cols-2">
-          {disciplines.map((item) => (
-            <article key={item.name} className="border-b border-white/10 pb-8">
-              <h3 className="font-display text-sm font-semibold tracking-[0.18em] uppercase text-ivory-white">
-                {item.name}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-sage">
-                {item.detail}
+      <div className="space-y-12">
+        <div className="rounded-lg border border-[#465A55]/75 bg-[#0D282E]/80 p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <p className="text-eyebrow">Open Conversation</p>
+              <h2 className="mt-2 font-display text-2xl font-bold text-[#F5E6CF] sm:text-3xl">
+                No Fixed Openings Listed — Open to Collaborators
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#C6CECA] sm:text-base">
+                As our slate matures, we welcome thoughtful notes from artists,
+                engineers, musicians, and designers whose sensibilities resonate
+                with what we are building.
               </p>
-            </article>
-          ))}
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#FFB547] px-5 py-2.5 text-sm font-medium text-[#061B22] transition-colors hover:bg-[#FFD486]"
+            >
+              <span>Start a Conversation</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </div>
-      </div>
 
-      <div className="mt-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-        <p className="text-sm text-text-secondary">
-          Want to introduce yourself for future collaborations?
-        </p>
-        <Link
-          href="/contact"
-          className="group inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-antique-gold transition-colors hover:text-ivory-white"
-        >
-          SAY HELLO
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-        </Link>
+        <div>
+          <p className="text-eyebrow">Craft Areas</p>
+          <h2 className="mt-2 font-display text-2xl font-bold text-[#F5E6CF]">
+            Where We Collaborate
+          </h2>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {craftAreas.map(({ title, detail, Icon }) => (
+              <div
+                key={title}
+                className="rounded-lg border border-[#465A55]/70 bg-[#0D282E]/55 p-6"
+              >
+                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#FFB547]/40 bg-[#FFB547]/10 text-[#FFB547]">
+                  <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+                </div>
+                <h3 className="font-display text-lg font-bold text-[#F5E6CF]">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#C6CECA]">
+                  {detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </PageShell>
   );

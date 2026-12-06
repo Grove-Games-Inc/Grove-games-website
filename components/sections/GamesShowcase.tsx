@@ -1,96 +1,152 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import {
-  featuredGames,
-  gamesCatalogue,
-  heritageAccentStyles,
-} from "@/data/games";
+import { gamesCatalogue, getGameBySlug } from "@/data/games";
 
+/**
+ * Gallery-first game showcase inspired by Supergiant and Playdead:
+ * one generous playable spotlight above clean, unobstructed artwork tiles.
+ */
 export function GamesShowcase() {
+  const flagshipGame = getGameBySlug("water-woman") ?? gamesCatalogue[0];
+  const upcomingWorlds = gamesCatalogue.filter(
+    (game) => game.slug !== flagshipGame.slug,
+  );
+
   return (
     <section
+      id="games-showcase"
       aria-labelledby="worlds-heading"
-      className="relative border-t border-white/10 bg-[#09100B] py-20 sm:py-28 lg:py-32"
+      className="border-t border-white/10 bg-[#061B22] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12 xl:px-14">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        {/* Clean section header */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-eyebrow">IN DEVELOPMENT</p>
             <h2
               id="worlds-heading"
-              className="mt-4 font-display text-3xl font-bold tracking-tight text-ivory-white sm:text-4xl"
+              className="font-display text-3xl font-semibold tracking-tight text-[#F2ECE1] sm:text-4xl"
             >
-              WORLDS GROWING IN THE GROVE
+              Our games
             </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#9AB0AC] sm:text-base">
+              Original titles shaped by Indian streets, kitchens, ghats, and
+              festivals.
+            </p>
           </div>
 
           <Link
             href="/games"
-            className="group inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] uppercase text-antique-gold transition-colors hover:text-ivory-white"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FFB547] transition-colors hover:text-[#FFD486]"
           >
-            EXPLORE ALL {gamesCatalogue.length} GAMES
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            <span>View all {gamesCatalogue.length} games</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 border-t border-white/10 pt-12 md:grid-cols-2 lg:grid-cols-3">
-          {featuredGames.map((game) => {
-            const accent = heritageAccentStyles[game.accent];
-            return (
-              <article
-                key={game.slug}
-                className={`flex flex-col border-t ${accent.border} pt-6`}
+        {/* Flagship Playable Spotlight */}
+        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] lg:grid-cols-12">
+          <Link
+            href={`/games/${flagshipGame.slug}`}
+            data-cursor-label="View"
+            className="cursor-target relative aspect-[16/10] w-full overflow-hidden bg-[#041419] lg:col-span-7 lg:aspect-auto lg:min-h-[380px]"
+          >
+            <Image
+              src={flagshipGame.heroImage}
+              alt={flagshipGame.coverAlt}
+              fill
+              priority
+              style={{ objectPosition: flagshipGame.heroPosition }}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover"
+            />
+          </Link>
+
+          <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-5 lg:p-10">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#FFB547]">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-[#FFB547]"
+              />
+              <span>Playable web prototype</span>
+            </div>
+
+            <h3 className="mt-3 font-display text-2xl font-semibold text-[#F2ECE1] sm:text-3xl">
+              {flagshipGame.title}
+            </h3>
+            <p className="mt-1 text-sm text-[#9AB0AC]">
+              {flagshipGame.tagline}
+            </p>
+
+            <p className="mt-4 text-sm leading-relaxed text-[#C6D0CD] sm:text-base">
+              {flagshipGame.shortDescription}
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {flagshipGame.playUrl && (
+                <a
+                  href={flagshipGame.playUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-label="Play"
+                  className="cursor-target inline-flex items-center gap-1.5 rounded-md bg-[#FFB547] px-5 py-2.5 text-sm font-medium text-[#061B22] transition-colors hover:bg-[#FFD486]"
+                >
+                  <span>Play prototype</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              )}
+              <Link
+                href={`/games/${flagshipGame.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#061B22] px-5 py-2.5 text-sm font-medium text-[#F2ECE1] transition-colors hover:border-[#FFB547] hover:text-[#FFB547]"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={`inline-flex items-center gap-2 border px-2.5 py-0.5 text-[10px] font-medium tracking-[0.16em] uppercase ${accent.badge}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
-                    />
-                    {game.status}
-                  </span>
-                  <span className="text-[11px] tracking-[0.12em] uppercase text-muted-sage">
-                    {game.genre}
-                  </span>
+                <span>Game details</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Clean Unobstructed Worlds Gallery */}
+        <div className="mt-14 border-t border-white/10 pt-12">
+          <div className="mb-6 flex items-baseline justify-between">
+            <h3 className="font-display text-lg font-medium text-[#F2ECE1]">
+              In development
+            </h3>
+            <span className="text-xs text-[#9AB0AC] tabular-nums">
+              {upcomingWorlds.length} worlds
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {upcomingWorlds.map((game) => (
+              <Link
+                key={game.slug}
+                href={`/games/${game.slug}`}
+                data-cursor-label="View"
+                className="cursor-target group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] transition-colors duration-150 hover:border-[#FFB547]/60"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#041419]">
+                  <Image
+                    src={game.coverImage}
+                    alt={game.coverAlt}
+                    fill
+                    loading="eager"
+                    style={{ objectPosition: game.coverPosition }}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover"
+                  />
                 </div>
 
-                <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-ivory-white">
-                  {game.title}
-                </h3>
-                <p className="mt-1 text-xs font-medium tracking-[0.14em] uppercase text-antique-gold/90">
-                  {game.subtitle}
-                </p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-sage">
-                  {game.summary}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-[11px] tracking-[0.14em] uppercase">
-                  <span className="text-muted-sage/85">{game.platform}</span>
-                  {game.playUrl ? (
-                    <a
-                      href={game.playUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-antique-gold transition-colors hover:text-ivory-white"
-                    >
-                      PLAY
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={`/games#${game.slug}`}
-                      className="inline-flex items-center gap-1 text-ivory-white/75 transition-colors hover:text-antique-gold"
-                    >
-                      DETAILS
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    </Link>
-                  )}
+                <div className="flex flex-1 flex-col p-4">
+                  <h4 className="font-display text-base font-semibold text-[#F2ECE1] transition-colors group-hover:text-[#FFB547]">
+                    {game.title}
+                  </h4>
+                  <p className="mt-1 text-sm text-[#9AB0AC]">
+                    {game.tagline}
+                  </p>
                 </div>
-              </article>
-            );
-          })}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,65 +1,50 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { PageShell } from "@/components/layout/PageShell";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { LayeredScene } from "@/components/scenes/LayeredScene";
+import { NewsGridClient } from "@/components/sections/NewsGridClient";
+import { sceneManifest } from "@/data/scenes";
 
 export const metadata: Metadata = {
-  title: "News",
+  title: "News & Updates",
   description:
-    "Studio journal and development dispatches from Grove Games.",
+    "Development stories, game updates, and what's next at Grove Games.",
 };
 
 export default function NewsPage() {
   return (
-    <PageShell
-      eyebrow="STUDIO JOURNAL"
-      title="Notes from the Grove"
-      description="Development dispatches, playable prototypes, and milestone updates as our slate of original Indian worlds takes shape."
-    >
-      <div className="divide-y divide-white/10 border-t border-b border-white/10">
-        <article className="py-10">
-          <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-antique-gold">
-            PLAYABLE PROTOTYPE &middot; WEB
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ivory-white sm:text-3xl">
-            Water Woman is playable in the browser.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary">
-            Try our early web prototype built around sliding momentum and
-            overhead pot balance as you gather water on the move.
-          </p>
-          <a
-            href="https://waterwoman.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-antique-gold transition-colors hover:text-ivory-white"
-          >
-            PLAY WATER WOMAN
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </article>
+    <div className="flex min-h-dvh flex-col bg-[#061B22] text-[#F2ECE1]">
+      <Header />
+      <main id="main-content" className="relative flex-1 overflow-hidden pt-28 pb-24 sm:pt-32">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[400px]">
+          <LayeredScene scene={sceneManifest.news} imageClassName="opacity-35" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#061B22] via-[#061B22]/80 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#061B22] via-[#061B22]/45 to-[#041419]/75"
+          />
+        </div>
 
-        <article className="py-10">
-          <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-antique-gold">
-            STUDIO UPDATE &middot; IN DEVELOPMENT
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ivory-white sm:text-3xl">
-            Nine original worlds actively growing in the grove.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary">
-            Across Godot 4, Rust/WebAssembly, and TypeScript, we are actively
-            prototyping JUGAAD, Jalebi Wala, DOR, Chai Rush Blitz, RANG, BAND
-            BAAJA, DABBA, JHULA, and Water Woman.
-          </p>
-          <Link
-            href="/games"
-            className="group mt-6 inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.18em] uppercase text-antique-gold transition-colors hover:text-ivory-white"
-          >
-            EXPLORE THE FULL SLATE
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </Link>
-        </article>
-      </div>
-    </PageShell>
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="max-w-2xl">
+            <h1 className="font-display text-3xl font-semibold tracking-tight text-[#F2ECE1] sm:text-5xl">
+              News and updates
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[#C6D0CD] sm:text-base">
+              Development stories, playtest results, and updates from the
+              studio.
+            </p>
+          </div>
+
+          <div className="mt-8">
+            <NewsGridClient />
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
   );
 }

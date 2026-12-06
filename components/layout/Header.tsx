@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { GroveLogo } from "@/components/ui/GroveLogo";
 import { contactCta, primaryNavItems } from "@/lib/site";
 
 export function Header() {
@@ -37,40 +38,37 @@ export function Header() {
   }, [mobileOpen]);
 
   const isNavActive = (href: string) => {
-    if (href.startsWith("/#")) {
+    if (href === "/") {
       return pathname === "/";
+    }
+    if (href === "/studio") {
+      return pathname === "/studio" || pathname === "/about";
     }
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? "bg-forest-black/90 backdrop-blur-sm border-b border-white/10"
-          : "bg-transparent border-b border-transparent"
+          ? "border-b border-white/10 bg-[#061B22]"
+          : "border-b border-transparent bg-gradient-to-b from-[#041419]/80 to-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[4.75rem] max-w-[1440px] items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-12 xl:px-16">
-        {/* Stacked GROVE GAMES wordmark matching reference.jpg */}
+      <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-12 xl:px-16">
         <Link
           href="/"
-          aria-label="Grove Games — Home"
-          className="group flex flex-col leading-none focus-visible:rounded-sm"
+          aria-label="Grove Games home"
+          className="flex items-center focus-visible:rounded-sm"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="font-display text-[1.125rem] font-extrabold tracking-[0.14em] text-ivory-white transition-colors group-hover:text-antique-gold sm:text-[1.25rem]">
-            GROVE
-          </span>
-          <span className="mt-0.5 font-display text-[0.75rem] font-medium tracking-[0.34em] text-ivory-white/90 sm:text-[0.8125rem]">
-            GAMES
-          </span>
+          <GroveLogo variant="stacked" />
         </Link>
 
-        {/* Desktop navigation */}
+        {/* Quiet sentence-case studio navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 lg:flex xl:gap-10"
+          className="hidden items-center gap-8 md:flex"
         >
           {primaryNavItems.map((item) => {
             const active = isNavActive(item.href);
@@ -78,90 +76,84 @@ export function Header() {
               <Link
                 key={item.label}
                 href={item.href}
-                aria-current={
-                  active && !item.href.startsWith("/#") ? "page" : undefined
-                }
-                className={`relative whitespace-nowrap py-2 text-[11px] font-medium tracking-[0.2em] uppercase transition-colors duration-200 ${
+                aria-current={active ? "page" : undefined}
+                className={`relative py-2 text-sm font-medium transition-colors duration-150 ${
                   active
-                    ? "text-ivory-white"
-                    : "text-ivory-white/75 hover:text-ivory-white"
+                    ? "text-[#F2ECE1]"
+                    : "text-[#B6C2BF] hover:text-[#F2ECE1]"
                 }`}
               >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-antique-gold transition-transform duration-300 origin-left ${
-                    active ? "scale-x-100" : "scale-x-0"
-                  }`}
-                />
+                <span>{item.label}</span>
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#FFB547]"
+                  />
+                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Desktop outlined pill CTA matching reference.jpg */}
-        <div className="hidden lg:block">
+        <div className="flex items-center gap-3">
           <Link
             href={contactCta.href}
-            className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-border-sage/75 px-5 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase text-ivory-white transition-colors duration-200 hover:border-antique-gold hover:text-antique-gold xl:px-6"
+            className="hidden rounded-md border border-white/15 bg-[#0A2229] px-4 py-2 text-sm font-medium text-[#F2ECE1] transition-colors duration-150 hover:border-[#FFB547] hover:text-[#FFB547] sm:inline-flex"
           >
             {contactCta.label}
           </Link>
-        </div>
 
-        {/* Mobile menu trigger */}
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-ivory-white transition-colors hover:border-antique-gold hover:text-antique-gold lg:hidden"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMobileOpen((prev) => !prev)}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 bg-[#0A2229] text-[#F2ECE1] transition-colors hover:border-[#FFB547] md:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* Full-viewport mobile navigation drawer */}
       {mobileOpen && (
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          className="border-t border-white/10 bg-forest-black/95 px-6 pb-8 pt-4 lg:hidden"
-        >
-          <ul className="flex flex-col gap-1">
+        <div className="fixed inset-x-0 top-[4.5rem] bottom-0 z-50 flex flex-col justify-between overflow-y-auto border-t border-white/10 bg-[#061B22] px-5 pt-6 pb-10 md:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {primaryNavItems.map((item) => {
               const active = isNavActive(item.href);
               return (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    aria-current={
-                      active && !item.href.startsWith("/#") ? "page" : undefined
-                    }
-                    onClick={() => setMobileOpen(false)}
-                    className={`block border-b border-white/5 py-3.5 text-xs font-medium tracking-[0.2em] uppercase transition-colors ${
-                      active
-                        ? "text-antique-gold"
-                        : "text-ivory-white/85 hover:text-ivory-white"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-md px-4 py-3 text-base font-medium transition-colors ${
+                    active
+                      ? "bg-[#0B242C] text-[#FFB547]"
+                      : "text-[#C6CECA] hover:bg-[#0B242C] hover:text-[#F2ECE1]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
               );
             })}
-          </ul>
-          <div className="mt-6">
             <Link
               href={contactCta.href}
               onClick={() => setMobileOpen(false)}
-              className="inline-flex w-full items-center justify-center rounded-full border border-border-sage/75 px-6 py-3 text-xs font-medium tracking-[0.18em] uppercase text-ivory-white transition-colors hover:border-antique-gold hover:text-antique-gold"
+              className="mt-4 inline-flex items-center justify-center rounded-md bg-[#FFB547] px-5 py-3 text-sm font-medium text-[#061B22] transition-colors hover:bg-[#FFD486]"
             >
               {contactCta.label}
             </Link>
-          </div>
-        </nav>
+          </nav>
+
+          <p className="text-xs text-[#8C9D9B]">
+            Grove Games &middot; Independent Studio in India
+          </p>
+        </div>
       )}
     </header>
   );
