@@ -233,7 +233,7 @@ export function WorldJourney() {
         <div
           ref={worldStageRef}
           style={{ transformStyle: "preserve-3d" }}
-          className="relative h-full w-full will-change-transform"
+          className="pointer-events-none relative h-full w-full will-change-transform"
         >
           {worldJourneyChapters.map((chapter) => {
             const camZ = scrollProgress * 6000;
@@ -284,7 +284,7 @@ export function WorldJourney() {
         </div>
 
         {/* Restrained Chapter HUD */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-5 pb-7 sm:px-8 md:flex-row md:items-end lg:px-12 xl:px-16">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-5 pb-7 sm:px-8 md:flex-row md:items-end lg:px-12 xl:px-16">
           {/* Active Chapter Copy & Game Links */}
           <div className="pointer-events-auto max-w-md rounded-lg bg-[#041419]/75 p-4 backdrop-blur-sm">
             <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#FFB547]">
