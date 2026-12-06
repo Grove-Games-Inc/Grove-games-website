@@ -40,8 +40,8 @@ export function NewsPreview() {
           {leadArticle && (
             <Link
               href={`/news/${leadArticle.slug}`}
-              data-cursor="Read"
-              className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] transition-colors duration-150 hover:border-[#FFB547]/60 lg:col-span-7"
+              data-cursor-label="Read"
+              className="cursor-target group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] transition-colors duration-150 hover:border-[#FFB547]/60 lg:col-span-7"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#041419]">
                 <Image
@@ -85,8 +85,8 @@ export function NewsPreview() {
               <Link
                 key={article.slug}
                 href={`/news/${article.slug}`}
-                data-cursor="Read"
-                className="group flex flex-1 flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] transition-colors duration-150 hover:border-[#FFB547]/60 sm:flex-row"
+                data-cursor-label="Read"
+                className="cursor-target group flex flex-1 flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0A2229] transition-colors duration-150 hover:border-[#FFB547]/60 sm:flex-row"
               >
                 <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#041419] sm:aspect-auto sm:w-44">
                   <Image

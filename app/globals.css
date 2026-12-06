@@ -92,19 +92,11 @@ body {
   background-color: #ffb547;
 }
 
-/* Custom fine-pointer reticle cursor scoping */
-@media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none !important;
-  }
-
-  html.has-custom-cursor input,
-  html.has-custom-cursor textarea,
-  html.has-custom-cursor select,
-  html.has-custom-cursor [contenteditable="true"] {
-    cursor: text !important;
-  }
+/* Preserve native text I-beam cursor inside form inputs */
+html body input,
+html body textarea,
+html body [contenteditable="true"] {
+  cursor: text !important;
 }
 
 ::selection {

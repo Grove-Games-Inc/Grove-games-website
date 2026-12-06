@@ -55,8 +55,8 @@ export function NewsGridClient() {
           <Link
             key={article.slug}
             href={`/news/${article.slug}`}
-            data-cursor="Read"
-            className="group relative flex flex-col overflow-hidden rounded-lg border border-[#465A55]/70 bg-[#0D282E]/85 transition-colors duration-200 hover:border-[#FFB547]"
+            data-cursor-label="Read"
+            className="cursor-target group relative flex flex-col overflow-hidden rounded-lg border border-[#465A55]/70 bg-[#0D282E]/85 transition-colors duration-200 hover:border-[#FFB547]"
           >
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <Image

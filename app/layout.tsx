@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { StudioSplash } from "@/components/splash/StudioSplash";
-import { StudioCursor } from "@/components/ui/StudioCursor";
+import TargetCursor from "@/components/TargetCursor";
 import { siteConfig } from "@/lib/site";
 import { colors } from "@/lib/tokens";
 import "./globals.css";
@@ -58,7 +58,23 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-dvh bg-[#061B22] text-ivory-white antialiased">
-        <StudioCursor />
+        <TargetCursor
+          targetSelector="a, button, [role='tab'], .cursor-target"
+          cursorColor="#F2ECE1"
+          cursorColorOnTarget="#FFB547"
+          spinDuration={2.2}
+          hoverDuration={0.15}
+          size={32}
+          cornerSize={10}
+          thickness={2}
+          padding={5}
+          dotSize={4}
+          blendMode="normal"
+          parallaxOn
+          hideDefaultCursor
+          showLabel={false}
+          clickEffect
+        />
         <StudioSplash />
         <a href="#main-content" className="skip-link">
           Skip to content
