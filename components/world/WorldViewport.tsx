@@ -106,7 +106,7 @@ export function WorldViewport({
   }, [zoom, selectedDistrict, hasSeparatedLayers, separatedLayers]);
 
   return (
-    <div className="relative mx-auto aspect-[16/10] w-full max-w-[1260px] overflow-hidden [mask-image:radial-gradient(ellipse_82%_80%_at_50%_50%,black_58%,transparent_98%)]">
+    <div className="relative mx-auto aspect-[16/10] w-full max-w-[1040px] max-h-[68vh] overflow-hidden [mask-image:radial-gradient(ellipse_68%_68%_at_50%_52%,black_38%,transparent_92%)]">
       <div
         ref={cameraRef}
         style={{

@@ -35,12 +35,12 @@ export function WorldExperience() {
   return (
     <section
       aria-label="Our World interactive Grove universe"
-      className="relative flex min-h-[calc(100dvh-5rem)] flex-col justify-between overflow-hidden bg-[#061B22] pt-20 pb-6 sm:pt-24"
+      className="relative flex min-h-dvh flex-col justify-between overflow-hidden bg-[#061B22] pt-20 pb-5 sm:pt-22"
     >
-      <div className="relative mx-auto w-full max-w-[1440px] flex-1 px-5 sm:px-8 lg:px-12 xl:px-16">
-        {/* Upper-left intro block */}
-        <div className="relative z-10 max-w-xs lg:absolute lg:top-4 lg:left-12 xl:left-16">
-          <p className="text-eyebrow">THE GROVE UNIVERSE</p>
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 sm:px-8 lg:px-12 xl:px-16">
+        {/* Upper-left intro block — clear of banyan canopy */}
+        <div className="relative z-10 max-w-[270px] lg:absolute lg:top-4 lg:left-12 xl:left-16">
+          <p className="text-eyebrow">The Grove Universe</p>
           <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-[#F5E6CF] sm:text-4xl">
             Our World
           </h1>
@@ -50,8 +50,8 @@ export function WorldExperience() {
           </p>
         </div>
 
-        {/* Dominant 75-85% miniature world stage */}
-        <div className="mt-4 lg:mt-0 lg:pl-20">
+        {/* Dominant miniature world stage sized to fit cleanly above the 900px fold */}
+        <div className="mt-4 lg:mt-0 lg:pl-52">
           <WorldViewport
             selectedDistrict={selectedDistrict}
             hoveredId={hoveredId}
@@ -71,8 +71,8 @@ export function WorldExperience() {
         )}
       </div>
 
-      {/* Bottom 7-district bar */}
-      <div className="relative z-10 mx-auto mt-4 w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+      {/* Bottom 7-district bar — anchored inside first viewport */}
+      <div className="relative z-10 mx-auto mt-2 w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <DistrictNavigation
           selectedId={selectedDistrict?.id ?? null}
           hoveredId={hoveredId}
