@@ -78,10 +78,10 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                className={`whitespace-nowrap rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                   active
-                    ? "border border-antique-gold/85 bg-antique-gold/10 text-antique-gold"
-                    : "border border-transparent text-ivory-white/80 hover:border-white/15 hover:text-ivory-white"
+                    ? "border border-[#FFB547]/80 bg-[#FFB547]/10 text-[#FFB547]"
+                    : "border border-transparent text-[#F5E6CF]/80 hover:text-[#F5E6CF]"
                 }`}
               >
                 {item.label}
@@ -94,7 +94,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href={contactCta.href}
-            className="hidden items-center gap-2 rounded-full border border-white/25 bg-[#0B1D22]/80 px-4 py-1.5 text-[13px] font-medium text-ivory-white transition-all duration-200 hover:border-antique-gold hover:text-antique-gold sm:inline-flex"
+            className="hidden items-center gap-2 rounded-md border border-[#465A55] bg-[#061B22]/85 px-4 py-1.5 text-[13px] font-medium text-[#F5E6CF] transition-colors duration-200 hover:border-[#FFB547] hover:text-[#FFB547] sm:inline-flex"
           >
             <Gamepad2 className="h-4 w-4 text-antique-gold" aria-hidden="true" />
             <span>{contactCta.label}</span>

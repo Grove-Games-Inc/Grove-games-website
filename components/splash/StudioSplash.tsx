@@ -44,7 +44,7 @@ export function StudioSplash() {
       <div className="relative flex flex-col items-center">
         {/* Falling pixel seed + ripple */}
         <div
-          className={`relative flex h-20 w-20 items-center justify-center transition-all duration-500 ${
+          className={`relative flex h-20 w-20 items-center justify-center transition-[transform,opacity] duration-500 ${
             phase === "seed" ? "scale-100" : "scale-110"
           }`}
         >
@@ -62,7 +62,7 @@ export function StudioSplash() {
 
         {/* Wordmark */}
         <div
-          className={`mt-4 flex flex-col items-center text-center transition-all duration-500 ${
+          className={`mt-4 flex flex-col items-center text-center transition-[transform,opacity] duration-500 ${
             phase === "sprout" || phase === "fade"
               ? "translate-y-0 opacity-100"
               : "translate-y-2 opacity-0"

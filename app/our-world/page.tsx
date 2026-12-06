@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 function WorldLoadingFallback() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#061B22] px-5 pt-24 text-center">
-      <GroveEmblem className="h-12 w-12 animate-pulse" />
+      <GroveEmblem className="h-12 w-12" />
       <p className="mt-4 font-display text-sm font-semibold tracking-[0.2em] uppercase text-[#F5E6CF]">
         Growing our world...
       </p>

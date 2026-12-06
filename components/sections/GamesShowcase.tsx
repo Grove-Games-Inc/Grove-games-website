@@ -29,7 +29,7 @@ export function GamesShowcase() {
 
           <Link
             href="/games"
-            className="group inline-flex items-center gap-2 rounded-md border border-[#FFB547]/60 bg-[#FFB547]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#FFB547] transition-all hover:bg-[#FFB547] hover:text-[#061B22]"
+            className="group inline-flex items-center gap-2 rounded-md border border-[#FFB547]/60 bg-[#FFB547]/10 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#FFB547] transition-colors hover:bg-[#FFB547] hover:text-[#061B22]"
           >
             <span>Explore All {gamesCatalogue.length} Games</span>
             <ArrowRight

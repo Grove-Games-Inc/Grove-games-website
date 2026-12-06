@@ -260,7 +260,7 @@ export function GameDetailClient({
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-label={`View media ${idx + 1} of ${game.title}`}
-                    className={`relative aspect-video overflow-hidden rounded-md border transition-all ${
+                    className={`relative aspect-video overflow-hidden rounded-md border transition-colors ${
                       selected
                         ? "border-[#FFB547] ring-1 ring-[#FFB547]/50"
                         : "border-[#465A55]/60 opacity-75 hover:border-white/40 hover:opacity-100"
